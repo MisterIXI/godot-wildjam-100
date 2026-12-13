@@ -1,8 +1,15 @@
 [gd_scene format=3 uid="uid://yyh61rlwb3ke"]
 
+[ext_resource type="Texture2D" uid="uid://bthpuepbgw677" path="res://icon.svg" id="1_1k8nb"]
+
 [sub_resource type="CircleShape2D" id="CircleShape2D_76odd"]
+radius = 10.049875
 
 [node name="Dog" type="CharacterBody2D" unique_id=417781007]
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=789641470]
+[node name="DogCollider" type="CollisionShape2D" parent="." unique_id=789641470]
 shape = SubResource("CircleShape2D_76odd")
+
+[node name="DogSprite" type="Sprite2D" parent="." unique_id=895339028]
+scale = Vector2(0.1328125, 0.1328125)
+texture = ExtResource("1_1k8nb")

@@ -1,0 +1,31 @@
+[gd_scene format=3 uid="uid://frsn6nclvasv"]
+
+[sub_resource type="Curve" id="Curve_oqv3d"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(0.98304605, 0.09576905), -2.4550607, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_g7axe"]
+curve = SubResource("Curve_oqv3d")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_p237v"]
+particle_flag_disable_z = true
+direction = Vector3(-1, 0, 0)
+spread = 70.0
+initial_velocity_min = 316.86
+initial_velocity_max = 575.26
+gravity = Vector3(0, 980, 0)
+scale_min = 5.0
+scale_max = 15.0
+scale_curve = SubResource("CurveTexture_g7axe")
+color = Color(0.6220218, 0.20595202, 0, 1)
+sub_emitter_mode = 4
+sub_emitter_amount_at_start = 1
+
+[node name="ImpactParticles" type="GPUParticles2D" unique_id=1806767608]
+emitting = false
+amount = 12
+lifetime = 0.5
+one_shot = true
+explosiveness = 0.9
+draw_order = 0
+process_material = SubResource("ParticleProcessMaterial_p237v")

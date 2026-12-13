@@ -1,8 +1,20 @@
 [gd_scene format=3 uid="uid://cmcks2gsjfy63"]
 
+[ext_resource type="Texture2D" uid="uid://b541vtn16rrdo" path="res://assets/building.png" id="1_n7feu"]
+[ext_resource type="Script" uid="uid://d3no1i20pw4tn" path="res://scenes/building/building.gd" id="1_xs1q5"]
+[ext_resource type="PackedScene" uid="uid://frsn6nclvasv" path="res://scenes/ball/impact_particles.tscn" id="3_qg5jt"]
+
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_n1q5f"]
+size = Vector2(535, 2557)
 
-[node name="Building" type="StaticBody2D" unique_id=857132023]
+[node name="Building" type="StaticBody2D" unique_id=857132023 groups=["building"]]
+script = ExtResource("1_xs1q5")
+impact_particle_scene = ExtResource("3_qg5jt")
 
-[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1871415940]
+[node name="BuildingSprite" type="Sprite2D" parent="." unique_id=1298724845]
+texture = ExtResource("1_n7feu")
+offset = Vector2(0, -384)
+
+[node name="BuildingCollider" type="CollisionShape2D" parent="." unique_id=1871415940]
+position = Vector2(0, -1278.5)
 shape = SubResource("RectangleShape2D_n1q5f")

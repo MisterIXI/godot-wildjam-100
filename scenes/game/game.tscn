@@ -1,3 +1,83 @@
 [gd_scene format=3 uid="uid://bgt1bcqw1a6jh"]
 
+[ext_resource type="Texture2D" uid="uid://br1jk65l85jn6" path="res://assets/background.png" id="1_0sr1o"]
+[ext_resource type="PackedScene" uid="uid://cu7qfdo5hugxk" path="res://scenes/launcher/launcher.tscn" id="2_7h61r"]
+[ext_resource type="PackedScene" uid="uid://cmcks2gsjfy63" path="res://scenes/building/building.tscn" id="3_0sr1o"]
+[ext_resource type="PackedScene" uid="uid://dxfcd3etk7a5s" path="res://scenes/ball/ball.tscn" id="4_kelw5"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_5a6bx"]
+bounce = 0.13
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_0sr1o"]
+size = Vector2(1920, 70)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_5a6bx"]
+normal = Vector2(1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_oqv3d"]
+normal = Vector2(-1, 0)
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_nv6q1"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_kelw5"]
+normal = Vector2(0, 1)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_kelw5"]
+size = Vector2(907.5, 31.697)
+
 [node name="Game" type="Node2D" unique_id=1373740082]
+
+[node name="Background" type="Sprite2D" parent="." unique_id=773393017]
+position = Vector2(960, 540)
+texture = ExtResource("1_0sr1o")
+metadata/_edit_lock_ = true
+
+[node name="Launcher" parent="." unique_id=233983694 instance=ExtResource("2_7h61r")]
+position = Vector2(132, 1011)
+ball_scene = ExtResource("4_kelw5")
+
+[node name="Ground" type="StaticBody2D" parent="." unique_id=1766919795]
+position = Vector2(960, 1045)
+physics_material_override = SubResource("PhysicsMaterial_5a6bx")
+metadata/_edit_group_ = true
+metadata/_edit_lock_ = true
+
+[node name="Ground" type="CollisionShape2D" parent="Ground" unique_id=1548951227]
+shape = SubResource("RectangleShape2D_0sr1o")
+
+[node name="Building" parent="." unique_id=857132023 instance=ExtResource("3_0sr1o")]
+position = Vector2(1692, 1010)
+metadata/_edit_lock_ = true
+
+[node name="Bounds" type="StaticBody2D" parent="." unique_id=1049613510]
+position = Vector2(960, 540)
+metadata/_edit_lock_ = true
+
+[node name="LeftBounds" type="CollisionShape2D" parent="Bounds" unique_id=608849887]
+position = Vector2(-960, 0)
+shape = SubResource("WorldBoundaryShape2D_5a6bx")
+
+[node name="RightBounds" type="CollisionShape2D" parent="Bounds" unique_id=97050313]
+position = Vector2(960, 0)
+shape = SubResource("WorldBoundaryShape2D_oqv3d")
+
+[node name="LowerBounds" type="CollisionShape2D" parent="Bounds" unique_id=1209925397]
+position = Vector2(0, 540)
+shape = SubResource("WorldBoundaryShape2D_nv6q1")
+
+[node name="UpperBounds" type="CollisionShape2D" parent="Bounds" unique_id=336440562]
+position = Vector2(0, -2000)
+shape = SubResource("WorldBoundaryShape2D_kelw5")
+
+[node name="BallGrass" type="Area2D" parent="." unique_id=1952108690]
+position = Vector2(1151, 987.854)
+collision_layer = 2
+collision_mask = 2
+linear_damp_space_override = 1
+linear_damp = 5.0
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BallGrass" unique_id=284870645]
+position = Vector2(-182.25, 0)
+scale = Vector2(1.0000001, 1.0000001)
+shape = SubResource("RectangleShape2D_kelw5")
