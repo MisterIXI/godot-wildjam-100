@@ -1,6 +1,8 @@
 [gd_scene format=3 uid="uid://d1f5y15o42sdy"]
 
 [ext_resource type="Script" uid="uid://bdv8siladnkbd" path="res://scenes/game/main_menu.gd" id="1_sbiqi"]
+[ext_resource type="PackedScene" uid="uid://48visig5eotb" path="res://scenes/game/settings.tscn" id="2_ngy02"]
+[ext_resource type="Texture2D" uid="uid://cpeytvhf1sn3b" path="res://assets/UI/picture_placeholder.png" id="3_e66b0"]
 
 [node name="MainMenu" type="Control" unique_id=360593377]
 layout_mode = 3
@@ -42,13 +44,15 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 35
 text = "Play"
 
-[node name="FoldableContainer" type="FoldableContainer" parent="MainBox/ButtonBox" unique_id=622587919]
+[node name="SettingsBox" type="FoldableContainer" parent="MainBox/ButtonBox" unique_id=622587919]
 layout_mode = 2
 theme_override_font_sizes/font_size = 35
+folded = true
 title = "Settings"
 title_alignment = 1
 
-[node name="SettingBox" type="VBoxContainer" parent="MainBox/ButtonBox/FoldableContainer" unique_id=2009119762]
+[node name="Settings" parent="MainBox/ButtonBox/SettingsBox" unique_id=1274320928 instance=ExtResource("2_ngy02")]
+visible = false
 layout_mode = 2
 
 [node name="CreditsButton" type="Button" parent="MainBox/ButtonBox" unique_id=1083704791]
@@ -61,5 +65,95 @@ layout_mode = 2
 theme_override_font_sizes/font_size = 35
 text = "Quit"
 
+[node name="Credits Box" type="MarginContainer" parent="." unique_id=141574186]
+visible = false
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="ColorRect" type="ColorRect" parent="Credits Box" unique_id=294623144]
+layout_mode = 2
+
+[node name="HBoxContainer" type="HBoxContainer" parent="Credits Box" unique_id=1097046397]
+layout_mode = 2
+alignment = 1
+
+[node name="VBoxContainer" type="VBoxContainer" parent="Credits Box/HBoxContainer" unique_id=1272382798]
+layout_mode = 2
+theme_override_constants/separation = 20
+alignment = 1
+
+[node name="CreditsLabel" type="Label" parent="Credits Box/HBoxContainer/VBoxContainer" unique_id=1109435157]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 100
+text = "CREDITS"
+
+[node name="Credits1" type="HBoxContainer" parent="Credits Box/HBoxContainer/VBoxContainer" unique_id=2010766746]
+layout_mode = 2
+
+[node name="Label2" type="Label" parent="Credits Box/HBoxContainer/VBoxContainer/Credits1" unique_id=544452789]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 60
+text = "Credits01"
+
+[node name="TextureRect" type="TextureRect" parent="Credits Box/HBoxContainer/VBoxContainer/Credits1" unique_id=1737245314]
+layout_mode = 2
+texture = ExtResource("3_e66b0")
+expand_mode = 2
+
+[node name="Credits2" type="HBoxContainer" parent="Credits Box/HBoxContainer/VBoxContainer" unique_id=885138985]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Credits Box/HBoxContainer/VBoxContainer/Credits2" unique_id=1014686498]
+layout_mode = 2
+texture = ExtResource("3_e66b0")
+expand_mode = 2
+
+[node name="Label2" type="Label" parent="Credits Box/HBoxContainer/VBoxContainer/Credits2" unique_id=674935333]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 60
+text = "Credits01"
+
+[node name="Credits3" type="HBoxContainer" parent="Credits Box/HBoxContainer/VBoxContainer" unique_id=1505104930]
+layout_mode = 2
+
+[node name="Label3" type="Label" parent="Credits Box/HBoxContainer/VBoxContainer/Credits3" unique_id=858018403]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 60
+text = "Credits01"
+
+[node name="TextureRect" type="TextureRect" parent="Credits Box/HBoxContainer/VBoxContainer/Credits3" unique_id=1323025312]
+layout_mode = 2
+texture = ExtResource("3_e66b0")
+expand_mode = 2
+
+[node name="Credits4" type="HBoxContainer" parent="Credits Box/HBoxContainer/VBoxContainer" unique_id=2126776532]
+layout_mode = 2
+
+[node name="TextureRect" type="TextureRect" parent="Credits Box/HBoxContainer/VBoxContainer/Credits4" unique_id=916227959]
+layout_mode = 2
+texture = ExtResource("3_e66b0")
+expand_mode = 2
+
+[node name="Label3" type="Label" parent="Credits Box/HBoxContainer/VBoxContainer/Credits4" unique_id=2086925366]
+layout_mode = 2
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 60
+text = "Credits01"
+
+[node name="BackCreditsButton" type="Button" parent="Credits Box/HBoxContainer/VBoxContainer" unique_id=886592779]
+layout_mode = 2
+theme_override_font_sizes/font_size = 43
+text = "back"
+
 [connection signal="pressed" from="MainBox/ButtonBox/PlayButton" to="." method="_on_play_button_pressed"]
+[connection signal="pressed" from="MainBox/ButtonBox/CreditsButton" to="." method="_on_credits_button_pressed"]
 [connection signal="pressed" from="MainBox/ButtonBox/QuitButton" to="." method="_on_quit_button_pressed"]
+[connection signal="pressed" from="Credits Box/HBoxContainer/VBoxContainer/BackCreditsButton" to="." method="_on_back_credits_button_pressed"]

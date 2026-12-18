@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://48visig5eotb"]
+
+[ext_resource type="Texture2D" uid="uid://ba78nuta5e4b3" path="res://assets/UI/Sound.png" id="1_7hbhs"]
+[ext_resource type="Texture2D" uid="uid://dqq44n7bx3jew" path="res://assets/UI/checkbox_true.png" id="1_en3gw"]
+[ext_resource type="Script" uid="uid://b75bs3dqc167r" path="res://scenes/game/settings.gd" id="1_t7dv6"]
+[ext_resource type="Texture2D" uid="uid://cpet5nyuidhue" path="res://assets/UI/checkbox_false.png" id="2_7hbhs"]
+[ext_resource type="Texture2D" uid="uid://b13d3pifl3sa5" path="res://assets/UI/Sound_highlight.png" id="2_meo80"]
+
+[node name="Settings" type="VBoxContainer" unique_id=1274320928]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_t7dv6")
+
+[node name="MasterAudioBox" type="HBoxContainer" parent="." unique_id=1999293046]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="MasterVolumeLabel" type="Label" parent="MasterAudioBox" unique_id=1187855823]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Master Volume"
+horizontal_alignment = 1
+
+[node name="HScrollBar" type="HSlider" parent="MasterAudioBox" unique_id=1370020950]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_icons/grabber = ExtResource("1_7hbhs")
+theme_override_icons/grabber_highlight = ExtResource("2_meo80")
+max_value = 1.0
+step = 0.01
+
+[node name="Label" type="Label" parent="MasterAudioBox" unique_id=1134739588]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "100%"
+
+[node name="SoundAudioBox" type="HBoxContainer" parent="." unique_id=1448844974]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="SoundVolumeLabel" type="Label" parent="SoundAudioBox" unique_id=2051258319]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = " Sound Volume"
+horizontal_alignment = 1
+
+[node name="HScrollBar" type="HSlider" parent="SoundAudioBox" unique_id=656867068]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_icons/grabber = ExtResource("1_7hbhs")
+theme_override_icons/grabber_highlight = ExtResource("2_meo80")
+max_value = 1.0
+step = 0.01
+
+[node name="Label" type="Label" parent="SoundAudioBox" unique_id=50447765]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "100%"
+
+[node name="MusicAudioBox" type="HBoxContainer" parent="." unique_id=1478454547]
+layout_mode = 2
+theme_override_constants/separation = 10
+alignment = 1
+
+[node name="MusicVolumeLabel" type="Label" parent="MusicAudioBox" unique_id=1298880835]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "  Music Volume"
+horizontal_alignment = 1
+
+[node name="HScrollBar" type="HSlider" parent="MusicAudioBox" unique_id=1963231787]
+custom_minimum_size = Vector2(250, 0)
+layout_mode = 2
+size_flags_vertical = 1
+theme_override_icons/grabber = ExtResource("1_7hbhs")
+theme_override_icons/grabber_highlight = ExtResource("2_meo80")
+max_value = 1.0
+step = 0.01
+
+[node name="Label" type="Label" parent="MusicAudioBox" unique_id=260874651]
+layout_mode = 2
+theme_override_font_sizes/font_size = 25
+text = "100%"
+
+[node name="FullscreenBox" type="HBoxContainer" parent="." unique_id=1821743661]
+layout_mode = 2
+alignment = 1
+
+[node name="FullscreenLabel" type="Label" parent="FullscreenBox" unique_id=381985671]
+layout_mode = 2
+theme_override_font_sizes/font_size = 40
+text = "Fullscreen"
+
+[node name="CheckButton" type="CheckBox" parent="FullscreenBox" unique_id=626775413]
+layout_mode = 2
+theme_override_icons/checked = ExtResource("1_en3gw")
+theme_override_icons/unchecked = ExtResource("2_7hbhs")
+
+[connection signal="toggled" from="FullscreenBox/CheckButton" to="." method="_on_check_button_toggled"]
