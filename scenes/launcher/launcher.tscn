@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://c4l0hhdwqvnx8" path="res://scenes/launcher/launcher.gd" id="1_dcuy7"]
 [ext_resource type="Texture2D" uid="uid://teol77p8w5xx" path="res://assets/cannon_pipe.png" id="2_uce67"]
+[ext_resource type="Texture2D" uid="uid://b4jwshxp0iipq" path="res://assets/cannon.png" id="3_wyry4"]
 
 [sub_resource type="Curve" id="Curve_stoaj"]
 _limits = [-40.0, -20.0, 1500.0, 2500.0]
@@ -15,9 +16,6 @@ point_count = 2
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_uce67"]
 size = Vector2(200, 95)
-
-[sub_resource type="CompressedTexture2D" id="CompressedTexture2D_g7axe"]
-load_path = "res://.godot/imported/canon.png-16cf607e00ee651c4b2ee51302c45018.ctex"
 
 [node name="Launcher" type="Area2D" unique_id=1631205952 groups=["launcher"]]
 z_index = 2
@@ -41,4 +39,4 @@ offset = Vector2(47, 0)
 
 [node name="CannonBody" type="Sprite2D" parent="." unique_id=546871961]
 position = Vector2(0, -50)
-texture = SubResource("CompressedTexture2D_g7axe")
+texture = ExtResource("3_wyry4")
