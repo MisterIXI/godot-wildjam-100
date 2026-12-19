@@ -4,4 +4,15 @@
 
 [node name="GameManager" type="Node" unique_id=1431372511]
 script = ExtResource("1_dmcod")
-building_hit_points = 101
+start_dog_price = 10
+dog_price_modififier = 1.5
+start_ball_price = 10
+ball_price_modififier = 1.5
+start_faster_canon_price = 5
+faster_canon_price_modififier = 1.5
+start_damage_price = 5
+ball_damage_price_modififier = 1.5
+start_doghouse_price = 20
+doghouse_price_modififier = 1.5
+start_dogfood_price = 20
+dogfood_price_modififier = 1.5

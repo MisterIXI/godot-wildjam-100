@@ -15,7 +15,6 @@ physics_material_override = SubResource("PhysicsMaterial_kelw5")
 contact_monitor = true
 max_contacts_reported = 1
 script = ExtResource("1_oqv3d")
-ball_damage = 5
 
 [node name="BallCollider" type="CollisionShape2D" parent="." unique_id=328066467]
 shape = SubResource("CircleShape2D_kelw5")
