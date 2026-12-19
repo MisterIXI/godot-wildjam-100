@@ -2,7 +2,8 @@ class_name Ball
 extends RigidBody2D
 var ball_strength_mult: float = 1.0
 var has_hit_building: bool = false
-
+#Nathis addition
+@export var ball_damage: int = 1
 
 func calc_ball_strength() -> float:
 	var result: float = linear_velocity.length() * ball_strength_mult
@@ -21,4 +22,5 @@ func _on_body_entered(body: Node) -> void:
 		has_hit_building = true
 		toggle_collision_state()
 		(body as Building).ball_hit(calc_ball_strength(), global_position + Vector2.RIGHT * 25)
-		
+		#Nathis addition
+		GameManager. damage_building(ball_damage)

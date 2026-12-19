@@ -6,11 +6,14 @@ var particle_emitters: Array[GPUParticles2D] = []
 var wiggle_tween: Tween = null
 const PARTICLE_EMITTER_COUNT: int = 15
 
+
+
 func _ready() -> void:
 	for i in range(PARTICLE_EMITTER_COUNT):
 		var emitter = impact_particle_scene.instantiate()
 		add_child(emitter)
 		particle_emitters.append(emitter)
+
 
 
 func _impact_wiggle(ball_strength: float) -> void:

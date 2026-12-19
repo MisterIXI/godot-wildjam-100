@@ -1,3 +1,7 @@
 [gd_scene format=3 uid="uid://ds0ot037wxvmt"]
 
+[ext_resource type="Script" uid="uid://cv3t2pjqts5w2" path="res://globals/game_manager.gd" id="1_dmcod"]
+
 [node name="GameManager" type="Node" unique_id=1431372511]
+script = ExtResource("1_dmcod")
+building_hit_points = 101

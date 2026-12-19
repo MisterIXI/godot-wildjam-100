@@ -8,6 +8,7 @@
 [ext_resource type="Script" uid="uid://b45efbpd5j00a" path="res://scenes/game/dog_controller.gd" id="5_lfrn8"]
 [ext_resource type="PackedScene" uid="uid://yyh61rlwb3ke" path="res://scenes/dog/dog.tscn" id="6_5i0tg"]
 [ext_resource type="Theme" uid="uid://ccjtcmy78ajnw" path="res://resources/hud_theme.tres" id="7_bdhmt"]
+[ext_resource type="Script" uid="uid://c7lhxkccy5mmd" path="res://scenes/game/game_hud.gd" id="7_kp23o"]
 [ext_resource type="Texture2D" uid="uid://lxxv4de7e08o" path="res://assets/hundevilla.png" id="8_4j704"]
 [ext_resource type="Texture2D" uid="uid://bmfclddi0trig" path="res://assets/steak.png" id="9_kp23o"]
 [ext_resource type="Texture2D" uid="uid://tj3050cr2evu" path="res://assets/hundehaus.png" id="10_5jirj"]
@@ -97,6 +98,7 @@ dog_scene = ExtResource("6_5i0tg")
 spawn_point_dog = NodePath("../DogSpawnPoint")
 
 [node name="GameHUD" type="CanvasLayer" parent="." unique_id=714827087]
+script = ExtResource("7_kp23o")
 
 [node name="VBoxContainer" type="VBoxContainer" parent="GameHUD" unique_id=631640992]
 offset_right = 207.0
@@ -111,6 +113,17 @@ text = "dog"
 layout_mode = 2
 theme = ExtResource("7_bdhmt")
 text = "ball"
+
+
+[node name="ProgressBar" type="ProgressBar" parent="GameHUD" unique_id=194253526]
+modulate = Color(0, 1, 0, 1)
+offset_left = 1432.0
+offset_top = 212.0
+offset_right = 1896.0
+offset_bottom = 262.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+
 
 [node name="Hundevilla" type="Sprite2D" parent="." unique_id=1069159714]
 position = Vector2(108.434494, 774.96277)
