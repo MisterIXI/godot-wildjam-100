@@ -1,5 +1,5 @@
 class_name Launcher
-extends Node2D
+extends Area2D
 
 @export var canon_angle: Curve
 @export var canon_spread: Curve
@@ -29,7 +29,7 @@ func _physics_process(delta: float) -> void:
 	# 		rotating_downwards = true
 	ball_debug_cd -= delta
 	if ball_debug_cd <= 0:
-		ball_debug_cd = 0.7
+		ball_debug_cd = 0.8
 		loaded_balls += 1
 	if loaded_balls > 0:
 		loaded_balls -= 1
@@ -44,7 +44,7 @@ func shoot_ball() -> void:
 	ball.global_position = tube.global_position
 	ball.rotation = tube.rotation
 	ball.apply_impulse(ball.transform.x * strength)
-	get_tree().create_timer(3.5).timeout.connect(ball.queue_free)
+	get_tree().create_timer(2.5).timeout.connect(ball.queue_free)
 
 # func _draw() -> void:
 # 	var angle: float = canon_angle.sample_baked(strength)

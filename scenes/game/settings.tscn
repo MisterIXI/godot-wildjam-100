@@ -1,10 +1,10 @@
 [gd_scene format=3 uid="uid://48visig5eotb"]
 
-[ext_resource type="Texture2D" uid="uid://ba78nuta5e4b3" path="res://assets/UI/Sound.png" id="1_7hbhs"]
-[ext_resource type="Texture2D" uid="uid://dqq44n7bx3jew" path="res://assets/UI/checkbox_true.png" id="1_en3gw"]
+[ext_resource type="Texture2D" uid="uid://ba78nuta5e4b3" path="res://assets/ui/sound.png" id="1_7hbhs"]
+[ext_resource type="Texture2D" uid="uid://dqq44n7bx3jew" path="res://assets/ui/checkbox_true.png" id="1_en3gw"]
 [ext_resource type="Script" uid="uid://b75bs3dqc167r" path="res://scenes/game/settings.gd" id="1_t7dv6"]
-[ext_resource type="Texture2D" uid="uid://cpet5nyuidhue" path="res://assets/UI/checkbox_false.png" id="2_7hbhs"]
-[ext_resource type="Texture2D" uid="uid://b13d3pifl3sa5" path="res://assets/UI/Sound_highlight.png" id="2_meo80"]
+[ext_resource type="Texture2D" uid="uid://cpet5nyuidhue" path="res://assets/ui/checkbox_false.png" id="2_7hbhs"]
+[ext_resource type="Texture2D" uid="uid://b13d3pifl3sa5" path="res://assets/ui/sound_highlight.png" id="2_meo80"]
 
 [node name="Settings" type="VBoxContainer" unique_id=1274320928]
 anchors_preset = 15

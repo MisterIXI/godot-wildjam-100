@@ -1,15 +1,80 @@
 [gd_scene format=3 uid="uid://yyh61rlwb3ke"]
 
-[ext_resource type="Texture2D" uid="uid://bthpuepbgw677" path="res://icon.svg" id="1_1k8nb"]
+[ext_resource type="Texture2D" uid="uid://bwyy2hyo5f87j" path="res://assets/dogs/beagle.png" id="1_dilyc"]
+[ext_resource type="Script" uid="uid://b4bdvjjvyb0e7" path="res://scenes/dog/dog.gd" id="1_dwjgf"]
+[ext_resource type="Texture2D" uid="uid://d20nbjevgy3sx" path="res://assets/dogs/collie.png" id="2_dwjgf"]
+[ext_resource type="Texture2D" uid="uid://bnnd8jd4pl64x" path="res://assets/dogs/dalmatiner.png" id="3_rqm8h"]
+[ext_resource type="Texture2D" uid="uid://cg47m6vjpm7up" path="res://assets/dogs/kleinspitz.png" id="4_jjqjt"]
+[ext_resource type="Texture2D" uid="uid://dw5hgcvl3fvfv" path="res://assets/dogs/komondor.png" id="5_ftcts"]
+[ext_resource type="Texture2D" uid="uid://bxtlnojn8n53g" path="res://assets/dogs/husky.png" id="5_rqm8h"]
+[ext_resource type="Texture2D" uid="uid://dgoctsujumv1w" path="res://assets/dogs/pudel.png" id="6_3flqx"]
+[ext_resource type="Texture2D" uid="uid://cn78euall5fo8" path="res://assets/dogs/windhund.png" id="7_7less"]
+[ext_resource type="Texture2D" uid="uid://c1m3ew8uqv8lv" path="res://assets/dogs/yorkie.png" id="8_0w5a7"]
 
-[sub_resource type="CircleShape2D" id="CircleShape2D_76odd"]
-radius = 10.049875
+[sub_resource type="CapsuleShape2D" id="CapsuleShape2D_udfxp"]
+radius = 55.0
+height = 166.0
 
-[node name="Dog" type="CharacterBody2D" unique_id=417781007]
+[node name="Dog" type="CharacterBody2D" unique_id=417781007 node_paths=PackedStringArray("dog_sprites")]
+collision_layer = 0
+collision_mask = 6
+script = ExtResource("1_dwjgf")
+dog_sprites = [NodePath("Beagle"), NodePath("Collie"), NodePath("Dalmatiner"), NodePath("Husky"), NodePath("Kleinspitz"), NodePath("Komondor"), NodePath("Pudel"), NodePath("Windhund"), NodePath("Yorkie")]
 
 [node name="DogCollider" type="CollisionShape2D" parent="." unique_id=789641470]
-shape = SubResource("CircleShape2D_76odd")
+position = Vector2(0, -57)
+rotation = 1.5707964
+shape = SubResource("CapsuleShape2D_udfxp")
 
-[node name="DogSprite" type="Sprite2D" parent="." unique_id=895339028]
-scale = Vector2(0.1328125, 0.1328125)
-texture = ExtResource("1_1k8nb")
+[node name="Beagle" type="Sprite2D" parent="." unique_id=559921782]
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("1_dilyc")
+offset = Vector2(0, -151)
+
+[node name="Collie" type="Sprite2D" parent="." unique_id=757810967]
+visible = false
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("2_dwjgf")
+offset = Vector2(0, -178)
+
+[node name="Dalmatiner" type="Sprite2D" parent="." unique_id=1241405730]
+visible = false
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("3_rqm8h")
+offset = Vector2(0, -194)
+
+[node name="Husky" type="Sprite2D" parent="." unique_id=1364425991]
+visible = false
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("5_rqm8h")
+offset = Vector2(0, -222)
+
+[node name="Kleinspitz" type="Sprite2D" parent="." unique_id=716965977]
+visible = false
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("4_jjqjt")
+offset = Vector2(0, -193)
+
+[node name="Komondor" type="Sprite2D" parent="." unique_id=1453731267]
+visible = false
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("5_ftcts")
+offset = Vector2(0, -175)
+
+[node name="Pudel" type="Sprite2D" parent="." unique_id=881147402]
+visible = false
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("6_3flqx")
+offset = Vector2(0, -196)
+
+[node name="Windhund" type="Sprite2D" parent="." unique_id=2073944052]
+visible = false
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("7_7less")
+offset = Vector2(0, -191)
+
+[node name="Yorkie" type="Sprite2D" parent="." unique_id=857021958]
+visible = false
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("8_0w5a7")
+offset = Vector2(0, -200)

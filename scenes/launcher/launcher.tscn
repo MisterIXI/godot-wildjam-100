@@ -13,15 +13,25 @@ _limits = [0.0, 15.0, 1500.0, 2500.0]
 _data = [Vector2(1500, 15), 0.0, 0.00059064705, 0, 0, Vector2(2500, 10), -0.005, 0.0, 1, 0]
 point_count = 2
 
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_uce67"]
+size = Vector2(200, 95)
+
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_g7axe"]
 load_path = "res://.godot/imported/canon.png-16cf607e00ee651c4b2ee51302c45018.ctex"
 
-[node name="Launcher" type="Node2D" unique_id=233983694]
+[node name="Launcher" type="Area2D" unique_id=1631205952]
 z_index = 2
+collision_layer = 4
+collision_mask = 0
 script = ExtResource("1_dcuy7")
 canon_angle = SubResource("Curve_stoaj")
 canon_spread = SubResource("Curve_xotqv")
 strength = 2500.0
+
+[node name="LauncherCollider" type="CollisionShape2D" parent="." unique_id=481620195]
+position = Vector2(0, -47)
+shape = SubResource("RectangleShape2D_uce67")
+debug_color = Color(0.19775593, 0.6355048, 0.2602393, 0.41960785)
 
 [node name="BallTube" type="Sprite2D" parent="." unique_id=267133230]
 position = Vector2(70.00001, -79.00001)

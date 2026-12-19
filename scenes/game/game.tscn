@@ -4,6 +4,12 @@
 [ext_resource type="PackedScene" uid="uid://cu7qfdo5hugxk" path="res://scenes/launcher/launcher.tscn" id="2_7h61r"]
 [ext_resource type="PackedScene" uid="uid://cmcks2gsjfy63" path="res://scenes/building/building.tscn" id="3_0sr1o"]
 [ext_resource type="PackedScene" uid="uid://dxfcd3etk7a5s" path="res://scenes/ball/ball.tscn" id="4_kelw5"]
+[ext_resource type="Script" uid="uid://b45efbpd5j00a" path="res://scenes/game/dog_controller.gd" id="5_lfrn8"]
+[ext_resource type="PackedScene" uid="uid://yyh61rlwb3ke" path="res://scenes/dog/dog.tscn" id="6_5i0tg"]
+[ext_resource type="Theme" uid="uid://ccjtcmy78ajnw" path="res://resources/hud_theme.tres" id="7_bdhmt"]
+[ext_resource type="Texture2D" uid="uid://lxxv4de7e08o" path="res://assets/hundevilla.png" id="8_4j704"]
+[ext_resource type="Texture2D" uid="uid://bmfclddi0trig" path="res://assets/steak.png" id="9_kp23o"]
+[ext_resource type="Texture2D" uid="uid://tj3050cr2evu" path="res://assets/hundehaus.png" id="10_5jirj"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_5a6bx"]
 bounce = 0.13
@@ -33,21 +39,19 @@ texture = ExtResource("1_0sr1o")
 metadata/_edit_lock_ = true
 
 [node name="Launcher" parent="." unique_id=233983694 instance=ExtResource("2_7h61r")]
-position = Vector2(132, 1011)
+position = Vector2(108, 1052)
 ball_scene = ExtResource("4_kelw5")
 
 [node name="Ground" type="StaticBody2D" parent="." unique_id=1766919795]
-position = Vector2(960, 1045)
+position = Vector2(960, 1086)
 physics_material_override = SubResource("PhysicsMaterial_5a6bx")
 metadata/_edit_group_ = true
-metadata/_edit_lock_ = true
 
 [node name="Ground" type="CollisionShape2D" parent="Ground" unique_id=1548951227]
 shape = SubResource("RectangleShape2D_0sr1o")
 
 [node name="Building" parent="." unique_id=857132023 instance=ExtResource("3_0sr1o")]
-position = Vector2(1692, 1010)
-metadata/_edit_lock_ = true
+position = Vector2(1692, 1051)
 
 [node name="Bounds" type="StaticBody2D" parent="." unique_id=1049613510]
 position = Vector2(960, 540)
@@ -70,7 +74,7 @@ position = Vector2(0, -2000)
 shape = SubResource("WorldBoundaryShape2D_kelw5")
 
 [node name="BallGrass" type="Area2D" parent="." unique_id=1952108690]
-position = Vector2(1151, 987.854)
+position = Vector2(1151, 1032.854)
 collision_layer = 2
 collision_mask = 2
 linear_damp_space_override = 1
@@ -81,3 +85,45 @@ metadata/_edit_group_ = true
 position = Vector2(-182.25, 0)
 scale = Vector2(1.0000001, 1.0000001)
 shape = SubResource("RectangleShape2D_kelw5")
+debug_color = Color(0.7473213, 0.4561597, 0.20374924, 0.41960785)
+
+[node name="DogController" type="Node" parent="." unique_id=1104768073]
+script = ExtResource("5_lfrn8")
+dog_scene = ExtResource("6_5i0tg")
+
+[node name="GameHUD" type="CanvasLayer" parent="." unique_id=714827087]
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GameHUD" unique_id=631640992]
+offset_right = 207.0
+offset_bottom = 271.0
+
+[node name="Button" type="Button" parent="GameHUD/VBoxContainer" unique_id=851171406]
+layout_mode = 2
+theme = ExtResource("7_bdhmt")
+
+[node name="Dog" parent="." unique_id=417781007 instance=ExtResource("6_5i0tg")]
+position = Vector2(473, 1035)
+
+[node name="Dog2" parent="." unique_id=1359264122 instance=ExtResource("6_5i0tg")]
+position = Vector2(660, 999)
+
+[node name="Dog3" parent="." unique_id=551609203 instance=ExtResource("6_5i0tg")]
+position = Vector2(840, 1004)
+
+[node name="Dog4" parent="." unique_id=867333655 instance=ExtResource("6_5i0tg")]
+position = Vector2(1075, 989)
+
+[node name="Hundevilla" type="Sprite2D" parent="." unique_id=1069159714]
+position = Vector2(185.252, 656.541)
+scale = Vector2(0.291, 0.291)
+texture = ExtResource("8_4j704")
+
+[node name="Steak" type="Sprite2D" parent="." unique_id=405071231]
+position = Vector2(320, 847)
+scale = Vector2(0.252, 0.252)
+texture = ExtResource("9_kp23o")
+
+[node name="Hundehaus" type="Sprite2D" parent="." unique_id=382532392]
+position = Vector2(135, 847)
+scale = Vector2(0.1, 0.1)
+texture = ExtResource("10_5jirj")

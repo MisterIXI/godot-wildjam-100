@@ -2,7 +2,7 @@
 
 [ext_resource type="Script" uid="uid://bdv8siladnkbd" path="res://scenes/game/main_menu.gd" id="1_sbiqi"]
 [ext_resource type="PackedScene" uid="uid://48visig5eotb" path="res://scenes/game/settings.tscn" id="2_ngy02"]
-[ext_resource type="Texture2D" uid="uid://cpeytvhf1sn3b" path="res://assets/UI/picture_placeholder.png" id="3_e66b0"]
+[ext_resource type="Texture2D" uid="uid://cpeytvhf1sn3b" path="res://assets/ui/picture_placeholder.png" id="3_e66b0"]
 
 [node name="MainMenu" type="Control" unique_id=360593377]
 layout_mode = 3
