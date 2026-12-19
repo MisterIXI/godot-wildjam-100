@@ -9,6 +9,7 @@ var my_sprite: Sprite2D
 var has_backpack: bool = false
 var is_seeking: bool = true
 var has_balls: int = 0
+var sleep_time: float = 3
 var speed: float = 100
 var anim_playing: Tween = null
 signal finished_fetching
@@ -16,6 +17,9 @@ var walking_anim: Tween = null
 var trips_left: int = 1
 @export var walk_anim_player: AnimationPlayer
 signal going_to_sleep
+signal waking_up
+var walking_paused: bool = false
+
 var food_available: bool = false
 
 func _ready() -> void:
@@ -27,7 +31,7 @@ func _physics_process(delta: float) -> void:
 	var movement = Vector2.RIGHT * speed * delta
 	if not is_seeking:
 		movement *= -1
-	if not is_animation_playing():
+	if not walking_paused and not is_animation_playing():
 		global_position += movement
 
 func face_right() -> void:
@@ -79,6 +83,10 @@ func stop_seeking():
 	my_sprite.flip_h = is_seeking
 
 func go_sleep() -> Tween:
+	if anim_playing:
+		anim_playing.kill()
+	walking_paused = true
+	set_deferred("collision_mask", 10)
 	anim_playing = create_tween()
 	anim_playing.tween_property(self, "global_position", dog_hut_pos + Vector2.DOWN * 100, 1.5)
 	anim_playing.tween_property(self, "scale", Vector2.ONE * 0.01, 0.5)
@@ -86,12 +94,40 @@ func go_sleep() -> Tween:
 	anim_playing.tween_property(self, "global_position", dog_hut_pos, 0.5)
 	anim_playing.tween_callback(hide)
 	anim_playing.tween_callback(going_to_sleep.emit)
+	anim_playing.tween_callback(
+		func():
+			get_tree().create_timer(sleep_time).timeout.connect(go_eat)
+	)
+	return anim_playing
+
+func go_eat() -> Tween:
+	if anim_playing:
+		anim_playing.kill()
+	face_right()
+	print("what")
+	show()
+	start_seeking()
+	var seeking_mult:float = 1 if is_seeking else -1
+	waking_up.emit()
+
+	anim_playing = create_tween()
+	anim_playing.tween_property(self, "global_position", dog_hut_pos + Vector2.DOWN * 50, 0.7)
+	anim_playing.parallel()
+	anim_playing.tween_property(self, "scale", Vector2.ONE, 0.5)
+	anim_playing.tween_property(self, "global_position", food_pos + Vector2.LEFT * 100, 1)
+	anim_playing.tween_property(my_sprite, "rotation_degrees",30 * seeking_mult, 0.2)
+	anim_playing.tween_property(my_sprite, "rotation_degrees",0, 0.3)
+	anim_playing.tween_property(self, "global_position", start_pos, 1)
+	anim_playing.tween_callback(set_deferred.bind("collision_mask", 14))
+	anim_playing.tween_callback(set_deferred.bind("walking_paused", false))
 	return anim_playing
 
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("building"):
 		stop_seeking()
 	elif body.is_in_group("ball"):
+		if body.is_queued_for_deletion():
+			return
 		if has_balls < (2 if has_backpack else 1):
 			body.queue_free()
 			play_pickup_anim()
@@ -102,6 +138,7 @@ func _on_body_entered(body: Node2D) -> void:
 
 func _on_area_entered(area: Area2D) -> void:
 	if area.is_in_group("launcher") and not is_seeking:
+		print("what2")
 		(area as Launcher).add_balls(has_balls)
 		has_balls = 0
 		finished_fetching.emit()

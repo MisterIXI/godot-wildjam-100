@@ -3,6 +3,16 @@ extends Node2D
 
 @export var ball_scene: PackedScene
 @export var ball_spawn_point: Marker2D
+@export var dog_controller: DogController
+
+func _ready() -> void:
+	spawn_ball()
+	spawn_ball()
+	spawn_ball()
+	spawn_ball()
+	dog_controller.spawn_dog()
+	dog_controller.spawn_dog()
+
 
 func spawn_ball() -> void:
 	var ball: Ball = ball_scene.instantiate()

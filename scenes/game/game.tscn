@@ -35,10 +35,42 @@ normal = Vector2(0, 1)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kelw5"]
 size = Vector2(907.5, 31.697)
 
-[node name="Game" type="Node2D" unique_id=1373740082 node_paths=PackedStringArray("ball_spawn_point")]
+[sub_resource type="Gradient" id="Gradient_uyinl"]
+offsets = PackedFloat32Array(0.45842314, 0.5657103)
+colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
+
+[sub_resource type="GradientTexture2D" id="GradientTexture2D_3xj4h"]
+gradient = SubResource("Gradient_uyinl")
+width = 16
+height = 16
+fill = 1
+fill_from = Vector2(0.5, 0.5)
+
+[sub_resource type="Curve" id="Curve_ftsea"]
+_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.9599535, 0.0, 0, 0]
+point_count = 2
+
+[sub_resource type="CurveTexture" id="CurveTexture_pg2xm"]
+curve = SubResource("Curve_ftsea")
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_otnwt"]
+particle_flag_disable_z = true
+emission_shape = 1
+emission_sphere_radius = 16.35
+angle_min = 33.400013
+angle_max = 401.00003
+direction = Vector3(1, -1, 0)
+spread = 40.0
+initial_velocity_min = 24.67
+initial_velocity_max = 71.36
+gravity = Vector3(0, -98, 0)
+scale_curve = SubResource("CurveTexture_pg2xm")
+
+[node name="Game" type="Node2D" unique_id=1373740082 node_paths=PackedStringArray("ball_spawn_point", "dog_controller")]
 script = ExtResource("1_kp23o")
 ball_scene = ExtResource("4_kelw5")
 ball_spawn_point = NodePath("BallSpawnPoint")
+dog_controller = NodePath("DogController")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=773393017]
 position = Vector2(960, 540)
@@ -94,13 +126,14 @@ scale = Vector2(1.0000001, 1.0000001)
 shape = SubResource("RectangleShape2D_kelw5")
 debug_color = Color(0.7473213, 0.4561597, 0.20374924, 0.41960785)
 
-[node name="DogController" type="Node" parent="." unique_id=1104768073 node_paths=PackedStringArray("start_pos", "dog_hut", "dog_villa", "dog_food", "dog_steak", "spawn_point_dog")]
+[node name="DogController" type="Node" parent="." unique_id=1104768073 node_paths=PackedStringArray("start_pos", "dog_hut", "dog_villa", "dog_food", "dog_steak", "sleep_particles", "spawn_point_dog")]
 script = ExtResource("5_lfrn8")
 start_pos = NodePath("../DogStartPoint")
 dog_hut = NodePath("../Hundehaus")
 dog_villa = NodePath("../Hundevilla")
 dog_food = NodePath("../Essen")
 dog_steak = NodePath("../Steak")
+sleep_particles = NodePath("../DogSleepParticles")
 dog_scene = ExtResource("6_5i0tg")
 spawn_point_dog = NodePath("../DogSpawnPoint")
 
@@ -232,5 +265,12 @@ position = Vector2(644, -183)
 [node name="DogStartPoint" type="Marker2D" parent="." unique_id=1178621033]
 position = Vector2(381, 1048)
 
+[node name="DogSleepParticles" type="GPUParticles2D" parent="." unique_id=713571464]
+position = Vector2(180, 867)
+emitting = false
+amount = 6
+texture = SubResource("GradientTexture2D_3xj4h")
+explosiveness = 0.25
+process_material = SubResource("ParticleProcessMaterial_otnwt")
 
 [connection signal="pressed" from="GameHUD/MarginContainer/VBoxContainer/GridContainer/+1BallDamageButton" to="GameHUD" method="_on_ball_damage_button_pressed"]

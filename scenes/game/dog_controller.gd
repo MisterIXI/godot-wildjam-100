@@ -7,15 +7,29 @@ extends Node
 @export var dog_food: Sprite2D
 @export var dog_steak: Sprite2D
 
+@export var sleep_particles: GPUParticles2D
+
 @export var dog_scene: PackedScene
 @onready var parent: Node2D = get_parent()
 @export var spawn_point_dog: Marker2D
 
 var dog_sprite_count: int = 9
 var dogs: Array[Dog] = []
-
+var sleeping_dogs: int = 0
+var house_upgraded: bool = false
+var food_upgraded: bool = false
 var available_dogs: Array[StringName] = []
 
+
+func _on_dog_sleeping() -> void:
+	sleeping_dogs += 1
+	if sleeping_dogs == 1:
+		sleep_particles.emitting = true
+	
+func _on_dog_waking_up() -> void:
+	sleeping_dogs -= 1
+	if sleeping_dogs <= 0:
+		sleep_particles.emitting = false
 
 func spawn_dog() -> void:
 	var dog: Dog = dog_scene.instantiate()
@@ -33,5 +47,7 @@ func spawn_dog() -> void:
 	dog.start_pos = start_pos.global_position
 	dog.dog_hut_pos = dog_hut.global_position
 	dog.food_pos = dog_food.global_position
+	dog.going_to_sleep.connect(_on_dog_sleeping)
+	dog.waking_up.connect(_on_dog_waking_up)
 	dog.global_position = spawn_point_dog.global_position
 	
