@@ -1,6 +1,8 @@
 class_name Dog
 extends Area2D
-
+var start_pos: Vector2 = Vector2.ZERO
+var dog_hut_pos: Vector2 = Vector2.ZERO
+var food_pos: Vector2 = Vector2.ZERO
 ## only put normal sprites in here and name the backpack ones XXXXBackpack as siblings
 @export var dog_sprites: Array[Sprite2D]
 var my_sprite: Sprite2D
@@ -11,7 +13,10 @@ var speed: float = 100
 var anim_playing: Tween = null
 signal finished_fetching
 var walking_anim: Tween = null
+var trips_left: int = 1
 @export var walk_anim_player: AnimationPlayer
+signal going_to_sleep
+var food_available: bool = false
 
 func _ready() -> void:
 	for sprite in dog_sprites:
@@ -73,6 +78,16 @@ func stop_seeking():
 	is_seeking = false
 	my_sprite.flip_h = is_seeking
 
+func go_sleep() -> Tween:
+	anim_playing = create_tween()
+	anim_playing.tween_property(self, "global_position", dog_hut_pos + Vector2.DOWN * 100, 1.5)
+	anim_playing.tween_property(self, "scale", Vector2.ONE * 0.01, 0.5)
+	anim_playing.parallel()
+	anim_playing.tween_property(self, "global_position", dog_hut_pos, 0.5)
+	anim_playing.tween_callback(hide)
+	anim_playing.tween_callback(going_to_sleep.emit)
+	return anim_playing
+
 func _on_body_entered(body: Node2D) -> void:
 	if body.is_in_group("building"):
 		stop_seeking()
@@ -86,8 +101,12 @@ func _on_body_entered(body: Node2D) -> void:
 
 
 func _on_area_entered(area: Area2D) -> void:
-	if area.is_in_group("launcher"):
+	if area.is_in_group("launcher") and not is_seeking:
 		(area as Launcher).add_balls(has_balls)
 		has_balls = 0
 		finished_fetching.emit()
-		start_seeking()
+		trips_left -= 1
+		if trips_left <= 0:
+			go_sleep()
+		else:
+			start_seeking()

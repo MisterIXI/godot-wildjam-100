@@ -12,6 +12,7 @@
 [ext_resource type="Texture2D" uid="uid://lxxv4de7e08o" path="res://assets/hundevilla.png" id="8_4j704"]
 [ext_resource type="Texture2D" uid="uid://bmfclddi0trig" path="res://assets/steak.png" id="9_kp23o"]
 [ext_resource type="Texture2D" uid="uid://tj3050cr2evu" path="res://assets/hundehaus.png" id="10_5jirj"]
+[ext_resource type="Texture2D" uid="uid://b6ewofiovas1l" path="res://assets/essen.png" id="13_vaxfo"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_5a6bx"]
 bounce = 0.13
@@ -92,8 +93,13 @@ scale = Vector2(1.0000001, 1.0000001)
 shape = SubResource("RectangleShape2D_kelw5")
 debug_color = Color(0.7473213, 0.4561597, 0.20374924, 0.41960785)
 
-[node name="DogController" type="Node" parent="." unique_id=1104768073 node_paths=PackedStringArray("spawn_point_dog")]
+[node name="DogController" type="Node" parent="." unique_id=1104768073 node_paths=PackedStringArray("start_pos", "dog_hut", "dog_villa", "dog_food", "dog_steak", "spawn_point_dog")]
 script = ExtResource("5_lfrn8")
+start_pos = NodePath("../DogStartPoint")
+dog_hut = NodePath("../Hundehaus")
+dog_villa = NodePath("../Hundevilla")
+dog_food = NodePath("../Essen")
+dog_steak = NodePath("../Steak")
 dog_scene = ExtResource("6_5i0tg")
 spawn_point_dog = NodePath("../DogSpawnPoint")
 
@@ -114,7 +120,6 @@ layout_mode = 2
 theme = ExtResource("7_bdhmt")
 text = "ball"
 
-
 [node name="ProgressBar" type="ProgressBar" parent="GameHUD" unique_id=194253526]
 modulate = Color(0, 1, 0, 1)
 offset_left = 1432.0
@@ -124,27 +129,36 @@ offset_bottom = 262.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 30
 
-
 [node name="Hundevilla" type="Sprite2D" parent="." unique_id=1069159714]
-position = Vector2(108.434494, 774.96277)
-scale = Vector2(0.16568597, 0.16568597)
+visible = false
+position = Vector2(179, 874)
 texture = ExtResource("8_4j704")
+offset = Vector2(0, -102.788)
+
+[node name="Hundehaus" type="Sprite2D" parent="." unique_id=382532392]
+position = Vector2(179, 884)
+texture = ExtResource("10_5jirj")
+offset = Vector2(0, -43.517)
 
 [node name="Steak" type="Sprite2D" parent="." unique_id=405071231]
-position = Vector2(320, 847)
+visible = false
+position = Vector2(408.99997, 877)
 scale = Vector2(0.252, 0.252)
 texture = ExtResource("9_kp23o")
 
-[node name="Hundehaus" type="Sprite2D" parent="." unique_id=382532392]
-position = Vector2(213, 866)
-scale = Vector2(0.1, 0.1)
-texture = ExtResource("10_5jirj")
+[node name="Essen" type="Sprite2D" parent="." unique_id=4237029]
+position = Vector2(409, 889)
+scale = Vector2(0.16796911, 0.16796911)
+texture = ExtResource("13_vaxfo")
 
 [node name="DogSpawnPoint" type="Marker2D" parent="." unique_id=1056114220]
 position = Vector2(-139, 1048)
 
 [node name="BallSpawnPoint" type="Marker2D" parent="." unique_id=589068799]
 position = Vector2(644, -183)
+
+[node name="DogStartPoint" type="Marker2D" parent="." unique_id=1178621033]
+position = Vector2(381, 1048)
 
 [connection signal="pressed" from="GameHUD/VBoxContainer/DogButton" to="DogController" method="spawn_dog"]
 [connection signal="pressed" from="GameHUD/VBoxContainer/BallButton" to="." method="spawn_ball"]

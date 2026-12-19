@@ -1,6 +1,11 @@
 class_name DogController
 extends Node
 
+@export var start_pos: Marker2D
+@export var dog_hut: Sprite2D
+@export var dog_villa: Sprite2D
+@export var dog_food: Sprite2D
+@export var dog_steak: Sprite2D
 
 @export var dog_scene: PackedScene
 @onready var parent: Node2D = get_parent()
@@ -25,5 +30,8 @@ func spawn_dog() -> void:
 	dogs.append(dog)
 	dog.change_to_sprite(available_dogs.pop_back())
 	dog.face_right()
+	dog.start_pos = start_pos.global_position
+	dog.dog_hut_pos = dog_hut.global_position
+	dog.food_pos = dog_food.global_position
 	dog.global_position = spawn_point_dog.global_position
 	

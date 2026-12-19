@@ -1,5 +1,5 @@
 extends Node
-@export var building_hit_points: int = 100
+@export var building_hit_points: float = 100.
 
 
 # Called when the node enters the scene tree for the first time.
