@@ -21,8 +21,11 @@ func _ready() -> void:
 	ball_damage_button.text = "+1 Ball damage " + str(GameManager.start_damage_price) + " $"
 	better_doghouse_button.text = "Better Doghouse " + str(GameManager.start_doghouse_price) + " $"
 	better_dogfood_button.text = "Better Dogfood " + str(GameManager.start_dogfood_price) + " $"
+	GameManager.money_changed.connect(update_upgrade_buttons)
+	update_upgrade_buttons()
 
-func _process(delta: float) -> void:
+
+func update_upgrade_buttons() -> void:
 	money_label.text = str(GameManager.current_money) + "$"
 	if building_hp_bar.value > GameManager.current_building_hit_points:
 		hp_difference =  building_hp_bar.value - GameManager.current_building_hit_points

@@ -6,7 +6,12 @@ var current_ball_damage: int
 @export var money_gain:int = 1
 
 var current_building_hit_points: int
-var current_money: int = 0
+var current_money: int = 0:
+	set(x):
+		current_money = x
+		money_changed.emit()
+
+signal money_changed
 
 var dog_price:int
 @export var start_dog_price:int
@@ -26,6 +31,7 @@ var doghouse_price:int
 var dogfood_price:int
 @export var start_dogfood_price:int
 @export var dogfood_price_modififier:float
+
 
 func _ready() -> void:
 	new_game()
