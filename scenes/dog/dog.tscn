@@ -15,11 +15,74 @@
 radius = 55.0
 height = 166.0
 
-[node name="Dog" type="CharacterBody2D" unique_id=417781007 node_paths=PackedStringArray("dog_sprites")]
+[sub_resource type="Animation" id="Animation_rqm8h"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(":position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(":rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [0.0]
+}
+
+[sub_resource type="Animation" id="Animation_jjqjt"]
+resource_name = "dog_walk"
+length = 0.43333334
+loop_mode = 1
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(":position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 0.1, 0.3, 0.4),
+"transitions": PackedFloat32Array(1, 1, 1, 1),
+"update": 0,
+"values": [Vector2(0, 0), Vector2(0, 4), Vector2(0, -4), Vector2(0, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath(":rotation")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 0.100000024, 0.18605436, 0.28605437, 0.3744344, 0.47443444, 0.5581631, 0.65816313, 0.75584584, 0.85584587),
+"transitions": PackedFloat32Array(1, 1, 1, 1, 1, 1, 1, 1, 1, 1),
+"update": 0,
+"values": [-0.05235987755982989, 0.05235987755982989, -0.05235987755982989, 0.05235987755982989, -0.05235987755982989, 0.05235987755982989, -0.05235987755982989, 0.05235987755982989, -0.05235987755982989, 0.05235987755982989]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_ftcts"]
+_data = {
+&"RESET": SubResource("Animation_rqm8h"),
+&"dog_walk": SubResource("Animation_jjqjt")
+}
+
+[node name="Dog" type="Area2D" unique_id=1120779538 node_paths=PackedStringArray("dog_sprites", "walk_anim_player") groups=["dog"]]
 collision_layer = 0
-collision_mask = 6
+collision_mask = 14
 script = ExtResource("1_dwjgf")
 dog_sprites = [NodePath("Beagle"), NodePath("Collie"), NodePath("Dalmatiner"), NodePath("Husky"), NodePath("Kleinspitz"), NodePath("Komondor"), NodePath("Pudel"), NodePath("Windhund"), NodePath("Yorkie")]
+walk_anim_player = NodePath("AnimationPlayer")
 
 [node name="DogCollider" type="CollisionShape2D" parent="." unique_id=789641470]
 position = Vector2(0, -57)
@@ -78,3 +141,11 @@ visible = false
 scale = Vector2(0.3, 0.3)
 texture = ExtResource("8_0w5a7")
 offset = Vector2(0, -200)
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=497349260]
+root_node = NodePath("../Beagle")
+libraries/ = SubResource("AnimationLibrary_ftcts")
+autoplay = &"dog_walk"
+
+[connection signal="area_entered" from="." to="." method="_on_area_entered"]
+[connection signal="body_entered" from="." to="." method="_on_body_entered"]

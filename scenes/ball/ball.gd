@@ -9,14 +9,16 @@ func calc_ball_strength() -> float:
 	print("Ball strength: %.4f" % [result])
 	return result
 
+func toggle_collision_state() -> void:
+	# Enable collision layer
+	set_deferred("collision_layer", 2)
+	set_deferred("collision_mask", 11)
+	# Disable contact monitor for performance reasons
+	set_deferred("contact_monitor", false)
+
 func _on_body_entered(body: Node) -> void:
-	print("what")
 	if body.is_in_group("building"):
 		has_hit_building = true
-		# Enable collision layer
-		set_deferred("collision_layer", 2)
-		set_deferred("collision_mask", 3)
-		# Disable contact monitor for performance reasons
-		set_deferred("contact_monitor", false)
+		toggle_collision_state()
 		(body as Building).ball_hit(calc_ball_strength(), global_position + Vector2.RIGHT * 25)
 		

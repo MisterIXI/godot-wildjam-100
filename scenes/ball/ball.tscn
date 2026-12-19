@@ -9,8 +9,9 @@ bounce = 0.15
 [sub_resource type="CircleShape2D" id="CircleShape2D_kelw5"]
 radius = 15.0
 
-[node name="Ball" type="RigidBody2D" unique_id=1285642448]
+[node name="Ball" type="RigidBody2D" unique_id=1285642448 groups=["ball"]]
 collision_layer = 0
+collision_mask = 9
 physics_material_override = SubResource("PhysicsMaterial_kelw5")
 contact_monitor = true
 max_contacts_reported = 1

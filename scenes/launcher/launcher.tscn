@@ -19,7 +19,7 @@ size = Vector2(200, 95)
 [sub_resource type="CompressedTexture2D" id="CompressedTexture2D_g7axe"]
 load_path = "res://.godot/imported/canon.png-16cf607e00ee651c4b2ee51302c45018.ctex"
 
-[node name="Launcher" type="Area2D" unique_id=1631205952]
+[node name="Launcher" type="Area2D" unique_id=1631205952 groups=["launcher"]]
 z_index = 2
 collision_layer = 4
 collision_mask = 0

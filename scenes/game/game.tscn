@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://bgt1bcqw1a6jh"]
 
 [ext_resource type="Texture2D" uid="uid://br1jk65l85jn6" path="res://assets/background.png" id="1_0sr1o"]
+[ext_resource type="Script" uid="uid://osxl70eleuns" path="res://scenes/game/game.gd" id="1_kp23o"]
 [ext_resource type="PackedScene" uid="uid://cu7qfdo5hugxk" path="res://scenes/launcher/launcher.tscn" id="2_7h61r"]
 [ext_resource type="PackedScene" uid="uid://cmcks2gsjfy63" path="res://scenes/building/building.tscn" id="3_0sr1o"]
 [ext_resource type="PackedScene" uid="uid://dxfcd3etk7a5s" path="res://scenes/ball/ball.tscn" id="4_kelw5"]
@@ -31,7 +32,10 @@ normal = Vector2(0, 1)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kelw5"]
 size = Vector2(907.5, 31.697)
 
-[node name="Game" type="Node2D" unique_id=1373740082]
+[node name="Game" type="Node2D" unique_id=1373740082 node_paths=PackedStringArray("ball_spawn_point")]
+script = ExtResource("1_kp23o")
+ball_scene = ExtResource("4_kelw5")
+ball_spawn_point = NodePath("BallSpawnPoint")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=773393017]
 position = Vector2(960, 540)
@@ -87,9 +91,10 @@ scale = Vector2(1.0000001, 1.0000001)
 shape = SubResource("RectangleShape2D_kelw5")
 debug_color = Color(0.7473213, 0.4561597, 0.20374924, 0.41960785)
 
-[node name="DogController" type="Node" parent="." unique_id=1104768073]
+[node name="DogController" type="Node" parent="." unique_id=1104768073 node_paths=PackedStringArray("spawn_point_dog")]
 script = ExtResource("5_lfrn8")
 dog_scene = ExtResource("6_5i0tg")
+spawn_point_dog = NodePath("../DogSpawnPoint")
 
 [node name="GameHUD" type="CanvasLayer" parent="." unique_id=714827087]
 
@@ -97,25 +102,19 @@ dog_scene = ExtResource("6_5i0tg")
 offset_right = 207.0
 offset_bottom = 271.0
 
-[node name="Button" type="Button" parent="GameHUD/VBoxContainer" unique_id=851171406]
+[node name="DogButton" type="Button" parent="GameHUD/VBoxContainer" unique_id=851171406]
 layout_mode = 2
 theme = ExtResource("7_bdhmt")
+text = "dog"
 
-[node name="Dog" parent="." unique_id=417781007 instance=ExtResource("6_5i0tg")]
-position = Vector2(473, 1035)
-
-[node name="Dog2" parent="." unique_id=1359264122 instance=ExtResource("6_5i0tg")]
-position = Vector2(660, 999)
-
-[node name="Dog3" parent="." unique_id=551609203 instance=ExtResource("6_5i0tg")]
-position = Vector2(840, 1004)
-
-[node name="Dog4" parent="." unique_id=867333655 instance=ExtResource("6_5i0tg")]
-position = Vector2(1075, 989)
+[node name="BallButton" type="Button" parent="GameHUD/VBoxContainer" unique_id=260467590]
+layout_mode = 2
+theme = ExtResource("7_bdhmt")
+text = "ball"
 
 [node name="Hundevilla" type="Sprite2D" parent="." unique_id=1069159714]
-position = Vector2(185.252, 656.541)
-scale = Vector2(0.291, 0.291)
+position = Vector2(108.434494, 774.96277)
+scale = Vector2(0.16568597, 0.16568597)
 texture = ExtResource("8_4j704")
 
 [node name="Steak" type="Sprite2D" parent="." unique_id=405071231]
@@ -124,6 +123,15 @@ scale = Vector2(0.252, 0.252)
 texture = ExtResource("9_kp23o")
 
 [node name="Hundehaus" type="Sprite2D" parent="." unique_id=382532392]
-position = Vector2(135, 847)
+position = Vector2(213, 866)
 scale = Vector2(0.1, 0.1)
 texture = ExtResource("10_5jirj")
+
+[node name="DogSpawnPoint" type="Marker2D" parent="." unique_id=1056114220]
+position = Vector2(-139, 1048)
+
+[node name="BallSpawnPoint" type="Marker2D" parent="." unique_id=589068799]
+position = Vector2(644, -183)
+
+[connection signal="pressed" from="GameHUD/VBoxContainer/DogButton" to="DogController" method="spawn_dog"]
+[connection signal="pressed" from="GameHUD/VBoxContainer/BallButton" to="." method="spawn_ball"]

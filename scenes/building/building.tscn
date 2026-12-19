@@ -8,6 +8,8 @@
 size = Vector2(535, 2557)
 
 [node name="Building" type="StaticBody2D" unique_id=857132023 groups=["building"]]
+collision_layer = 8
+collision_mask = 0
 script = ExtResource("1_xs1q5")
 impact_particle_scene = ExtResource("3_qg5jt")
 
