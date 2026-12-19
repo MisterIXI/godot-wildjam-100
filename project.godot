@@ -24,12 +24,12 @@ buses/gui_theme_bus=&"SFX"
 [autoload]
 
 GlobalSettings="*uid://bs0tantndnykb"
+GameManager="*uid://ds0ot037wxvmt"
 
 [display]
 
 window/size/viewport_width=1920
 window/size/viewport_height=1080
-window/size/mode=3
 window/stretch/mode="canvas_items"
 
 [file_customization]
