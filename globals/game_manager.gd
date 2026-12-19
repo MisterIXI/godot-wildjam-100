@@ -3,7 +3,8 @@ extends Node
 @export var starting_building_hit_points: int = 100
 @export var starting_ball_damage: int = 1
 var current_ball_damage: int
-@export var money_gain:int = 1
+@export var ball_damage_increase: int
+@export var money_gain:int = 1000
 
 var current_building_hit_points: int
 var current_money: int = 0:
@@ -31,6 +32,9 @@ var doghouse_price:int
 var dogfood_price:int
 @export var start_dogfood_price:int
 @export var dogfood_price_modififier:float
+var back_pack_price
+@export var start_back_pack_price:int
+@export var back_pack_price_modififier:float
 
 
 func _ready() -> void:
@@ -47,7 +51,8 @@ func new_game():
 	doghouse_price = start_doghouse_price
 	dogfood_price = start_dogfood_price
 	current_ball_damage = starting_ball_damage
+	back_pack_price = start_back_pack_price
 
 func damage_building(ball_damage):
-	current_money = current_money + 1
+	current_money += money_gain
 	current_building_hit_points = current_building_hit_points - ball_damage

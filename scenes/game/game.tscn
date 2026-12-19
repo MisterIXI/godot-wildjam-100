@@ -104,7 +104,7 @@ dog_steak = NodePath("../Steak")
 dog_scene = ExtResource("6_5i0tg")
 spawn_point_dog = NodePath("../DogSpawnPoint")
 
-[node name="GameHUD" type="CanvasLayer" parent="." unique_id=714827087 node_paths=PackedStringArray("dog_button", "ball_button", "faster_canon_button", "ball_damage_button", "better_doghouse_button", "better_dogfood_button")]
+[node name="GameHUD" type="CanvasLayer" parent="." unique_id=714827087 node_paths=PackedStringArray("dog_button", "ball_button", "faster_canon_button", "ball_damage_button", "better_doghouse_button", "better_dogfood_button", "backpack_button")]
 script = ExtResource("7_kp23o")
 dog_button = NodePath("MarginContainer/VBoxContainer/GridContainer/+DogButton")
 ball_button = NodePath("MarginContainer/VBoxContainer/GridContainer/+BallButton")
@@ -112,6 +112,7 @@ faster_canon_button = NodePath("MarginContainer/VBoxContainer/GridContainer/Fast
 ball_damage_button = NodePath("MarginContainer/VBoxContainer/GridContainer/+1BallDamageButton")
 better_doghouse_button = NodePath("MarginContainer/VBoxContainer/GridContainer/BetterDoghouseButton")
 better_dogfood_button = NodePath("MarginContainer/VBoxContainer/GridContainer/BetterDogfoodButton")
+backpack_button = NodePath("MarginContainer/VBoxContainer/GridContainer/DogBackpackButton")
 
 [node name="MarginContainer" type="MarginContainer" parent="GameHUD" unique_id=1514595305]
 offset_left = 38.0
@@ -192,6 +193,13 @@ theme = ExtResource("7_bdhmt")
 theme_override_font_sizes/font_size = 27
 text = "Better Dogfood (??? $)"
 
+[node name="DogBackpackButton" type="Button" parent="GameHUD/MarginContainer/VBoxContainer/GridContainer" unique_id=1034085098]
+layout_mode = 2
+size_flags_horizontal = 17
+theme = ExtResource("7_bdhmt")
+theme_override_font_sizes/font_size = 27
+text = "Dog backpack (??? $)"
+
 [node name="ProgressBar" type="ProgressBar" parent="GameHUD" unique_id=194253526]
 modulate = Color(0, 1, 0, 1)
 offset_left = 1432.0
@@ -232,5 +240,10 @@ position = Vector2(644, -183)
 [node name="DogStartPoint" type="Marker2D" parent="." unique_id=1178621033]
 position = Vector2(381, 1048)
 
-
+[connection signal="pressed" from="GameHUD/MarginContainer/VBoxContainer/GridContainer/+DogButton" to="GameHUD" method="_on_dog_button_pressed"]
+[connection signal="pressed" from="GameHUD/MarginContainer/VBoxContainer/GridContainer/+BallButton" to="GameHUD" method="_on_ball_button_pressed"]
+[connection signal="pressed" from="GameHUD/MarginContainer/VBoxContainer/GridContainer/FasterCanonButton" to="GameHUD" method="_on_faster_canon_button_pressed"]
 [connection signal="pressed" from="GameHUD/MarginContainer/VBoxContainer/GridContainer/+1BallDamageButton" to="GameHUD" method="_on_ball_damage_button_pressed"]
+[connection signal="pressed" from="GameHUD/MarginContainer/VBoxContainer/GridContainer/BetterDoghouseButton" to="GameHUD" method="_on_better_doghouse_button_pressed"]
+[connection signal="pressed" from="GameHUD/MarginContainer/VBoxContainer/GridContainer/BetterDogfoodButton" to="GameHUD" method="_on_better_dogfood_button_pressed"]
+[connection signal="pressed" from="GameHUD/MarginContainer/VBoxContainer/GridContainer/DogBackpackButton" to="GameHUD" method="_on_dog_backpack_button_pressed"]
