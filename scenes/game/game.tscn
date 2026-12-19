@@ -10,6 +10,7 @@
 [ext_resource type="Theme" uid="uid://ccjtcmy78ajnw" path="res://resources/hud_theme.tres" id="7_bdhmt"]
 [ext_resource type="Script" uid="uid://c7lhxkccy5mmd" path="res://scenes/game/game_hud.gd" id="7_kp23o"]
 [ext_resource type="Texture2D" uid="uid://lxxv4de7e08o" path="res://assets/hundevilla.png" id="8_4j704"]
+[ext_resource type="StyleBox" uid="uid://b8se5jad74kwf" path="res://resources/button_box_pressed.tres" id="8_5jirj"]
 [ext_resource type="Texture2D" uid="uid://bmfclddi0trig" path="res://assets/steak.png" id="9_kp23o"]
 [ext_resource type="Texture2D" uid="uid://tj3050cr2evu" path="res://assets/hundehaus.png" id="10_5jirj"]
 [ext_resource type="Texture2D" uid="uid://b6ewofiovas1l" path="res://assets/essen.png" id="13_vaxfo"]
@@ -103,22 +104,93 @@ dog_steak = NodePath("../Steak")
 dog_scene = ExtResource("6_5i0tg")
 spawn_point_dog = NodePath("../DogSpawnPoint")
 
-[node name="GameHUD" type="CanvasLayer" parent="." unique_id=714827087]
+[node name="GameHUD" type="CanvasLayer" parent="." unique_id=714827087 node_paths=PackedStringArray("dog_button", "ball_button", "faster_canon_button", "ball_damage_button", "better_doghouse_button", "better_dogfood_button")]
 script = ExtResource("7_kp23o")
+dog_button = NodePath("MarginContainer/VBoxContainer/GridContainer/+DogButton")
+ball_button = NodePath("MarginContainer/VBoxContainer/GridContainer/+BallButton")
+faster_canon_button = NodePath("MarginContainer/VBoxContainer/GridContainer/FasterCanonButton")
+ball_damage_button = NodePath("MarginContainer/VBoxContainer/GridContainer/+1BallDamageButton")
+better_doghouse_button = NodePath("MarginContainer/VBoxContainer/GridContainer/BetterDoghouseButton")
+better_dogfood_button = NodePath("MarginContainer/VBoxContainer/GridContainer/BetterDogfoodButton")
 
-[node name="VBoxContainer" type="VBoxContainer" parent="GameHUD" unique_id=631640992]
-offset_right = 207.0
-offset_bottom = 271.0
+[node name="MarginContainer" type="MarginContainer" parent="GameHUD" unique_id=1514595305]
+offset_left = 38.0
+offset_top = 21.0
+offset_right = 722.0
+offset_bottom = 191.0
+theme_override_constants/margin_left = 20
+theme_override_constants/margin_top = 20
+theme_override_constants/margin_right = 20
+theme_override_constants/margin_bottom = 20
 
-[node name="DogButton" type="Button" parent="GameHUD/VBoxContainer" unique_id=851171406]
+[node name="VBoxContainer" type="VBoxContainer" parent="GameHUD/MarginContainer" unique_id=298993936]
 layout_mode = 2
-theme = ExtResource("7_bdhmt")
-text = "dog"
 
-[node name="BallButton" type="Button" parent="GameHUD/VBoxContainer" unique_id=260467590]
+[node name="Button3" type="Button" parent="GameHUD/MarginContainer/VBoxContainer" unique_id=1789710800]
+modulate = Color(0.92155504, 0.8332238, 0, 1)
 layout_mode = 2
+size_flags_horizontal = 16
+theme_override_colors/font_disabled_color = Color(1, 1, 1, 0.5019608)
+theme_override_font_sizes/font_size = 35
+theme_override_styles/disabled = ExtResource("8_5jirj")
+disabled = true
+keep_pressed_outside = true
+text = "                    "
+
+[node name="MoneyLabel" type="Label" parent="GameHUD/MarginContainer/VBoxContainer/Button3" unique_id=2017470006]
+layout_mode = 0
+offset_right = 220.0
+offset_bottom = 90.0
+theme_override_font_sizes/font_size = 30
+text = "???$"
+horizontal_alignment = 1
+vertical_alignment = 1
+
+[node name="GridContainer" type="GridContainer" parent="GameHUD/MarginContainer/VBoxContainer" unique_id=72452306]
+layout_mode = 2
+columns = 4
+
+[node name="+DogButton" type="Button" parent="GameHUD/MarginContainer/VBoxContainer/GridContainer" unique_id=14770971]
+layout_mode = 2
+size_flags_horizontal = 17
 theme = ExtResource("7_bdhmt")
-text = "ball"
+theme_override_font_sizes/font_size = 27
+text = "+1 Dog (??? $)"
+
+[node name="+BallButton" type="Button" parent="GameHUD/MarginContainer/VBoxContainer/GridContainer" unique_id=356688758]
+layout_mode = 2
+size_flags_horizontal = 17
+theme = ExtResource("7_bdhmt")
+theme_override_font_sizes/font_size = 27
+text = "+1 Ball (??? $)"
+
+[node name="FasterCanonButton" type="Button" parent="GameHUD/MarginContainer/VBoxContainer/GridContainer" unique_id=1905272031]
+layout_mode = 2
+size_flags_horizontal = 17
+theme = ExtResource("7_bdhmt")
+theme_override_font_sizes/font_size = 27
+text = "Faster Canon(??? $) "
+
+[node name="+1BallDamageButton" type="Button" parent="GameHUD/MarginContainer/VBoxContainer/GridContainer" unique_id=1634113407]
+layout_mode = 2
+size_flags_horizontal = 17
+theme = ExtResource("7_bdhmt")
+theme_override_font_sizes/font_size = 27
+text = "+1 Ball damage (??? $)"
+
+[node name="BetterDoghouseButton" type="Button" parent="GameHUD/MarginContainer/VBoxContainer/GridContainer" unique_id=1595027808]
+layout_mode = 2
+size_flags_horizontal = 17
+theme = ExtResource("7_bdhmt")
+theme_override_font_sizes/font_size = 27
+text = "Better Doghouse (??? $)"
+
+[node name="BetterDogfoodButton" type="Button" parent="GameHUD/MarginContainer/VBoxContainer/GridContainer" unique_id=1137130235]
+layout_mode = 2
+size_flags_horizontal = 17
+theme = ExtResource("7_bdhmt")
+theme_override_font_sizes/font_size = 27
+text = "Better Dogfood (??? $)"
 
 [node name="ProgressBar" type="ProgressBar" parent="GameHUD" unique_id=194253526]
 modulate = Color(0, 1, 0, 1)
@@ -160,5 +232,5 @@ position = Vector2(644, -183)
 [node name="DogStartPoint" type="Marker2D" parent="." unique_id=1178621033]
 position = Vector2(381, 1048)
 
-[connection signal="pressed" from="GameHUD/VBoxContainer/DogButton" to="DogController" method="spawn_dog"]
-[connection signal="pressed" from="GameHUD/VBoxContainer/BallButton" to="." method="spawn_ball"]
+
+[connection signal="pressed" from="GameHUD/MarginContainer/VBoxContainer/GridContainer/+1BallDamageButton" to="GameHUD" method="_on_ball_damage_button_pressed"]

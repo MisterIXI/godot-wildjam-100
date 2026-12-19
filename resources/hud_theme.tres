@@ -4,6 +4,7 @@
 [ext_resource type="AudioStream" uid="uid://drrtwd4o563nk" path="res://assets/sfx/button_tap_2.wav" id="2_gpds0"]
 [ext_resource type="AudioStream" uid="uid://b0raaoce7t5y2" path="res://assets/sfx/button_click.wav" id="3_c7far"]
 [ext_resource type="StyleBox" uid="uid://dqdny2sbusk4i" path="res://resources/button_box_highlighted.tres" id="4_f5bl8"]
+[ext_resource type="StyleBox" uid="uid://bpv1tkos807fu" path="res://resources/button_box_disabled.tres" id="4_gpds0"]
 [ext_resource type="StyleBox" uid="uid://b1ewypsyhcsvs" path="res://resources/button_box_normal.tres" id="5_pfrcd"]
 [ext_resource type="StyleBox" uid="uid://b8se5jad74kwf" path="res://resources/button_box_pressed.tres" id="6_a27df"]
 
@@ -23,6 +24,7 @@ stream_0/stream = ExtResource("3_c7far")
 [resource]
 Button/sounds/hover_sound = SubResource("AudioStreamRandomizer_l1bwl")
 Button/sounds/pressed_sound = SubResource("AudioStreamRandomizer_ya4dp")
+Button/styles/disabled = ExtResource("4_gpds0")
 Button/styles/hover = ExtResource("4_f5bl8")
 Button/styles/normal = ExtResource("5_pfrcd")
 Button/styles/pressed = ExtResource("6_a27df")
