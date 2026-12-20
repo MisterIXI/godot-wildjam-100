@@ -6,6 +6,7 @@
 [ext_resource type="Texture2D" uid="uid://bkxt8fqa87wyv" path="res://assets/background_day.png" id="3_4vuph"]
 [ext_resource type="PackedScene" uid="uid://dxfcd3etk7a5s" path="res://scenes/ball/ball.tscn" id="4_kelw5"]
 [ext_resource type="Script" uid="uid://b45efbpd5j00a" path="res://scenes/game/dog_controller.gd" id="5_lfrn8"]
+[ext_resource type="PackedScene" uid="uid://cylevl40hilqq" path="res://scenes/building/buildin_ending.tscn" id="6_3xj4h"]
 [ext_resource type="PackedScene" uid="uid://yyh61rlwb3ke" path="res://scenes/dog/dog.tscn" id="6_5i0tg"]
 [ext_resource type="Theme" uid="uid://ccjtcmy78ajnw" path="res://resources/hud_theme.tres" id="7_bdhmt"]
 [ext_resource type="Script" uid="uid://c7lhxkccy5mmd" path="res://scenes/game/game_hud.gd" id="7_kp23o"]
@@ -26,6 +27,7 @@
 [ext_resource type="AudioStream" uid="uid://mh125w4qojec" path="res://assets/sfx/food04.wav" id="23_firvq"]
 [ext_resource type="AudioStream" uid="uid://iosx3hhmnrks" path="res://assets/sfx/fump.wav" id="24_1iff4"]
 [ext_resource type="PackedScene" uid="uid://48visig5eotb" path="res://scenes/game/settings.tscn" id="24_wdnak"]
+[ext_resource type="PackedScene" uid="uid://d1wn54h80lko" path="res://scenes/game_hud/newspaper.tscn" id="17_5v6r0"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_5a6bx"]
 bounce = 0.13
@@ -135,6 +137,10 @@ metadata/_edit_group_ = true
 shape = SubResource("RectangleShape2D_0sr1o")
 
 [node name="Building" parent="." unique_id=857132023 instance=ExtResource("3_0sr1o")]
+position = Vector2(1692, 1051)
+
+[node name="BuildingEnding" parent="." unique_id=1147285231 instance=ExtResource("6_3xj4h")]
+visible = false
 position = Vector2(1692, 1051)
 
 [node name="Bounds" type="StaticBody2D" parent="." unique_id=1049613510]
@@ -299,6 +305,8 @@ title_alignment = 1
 visible = false
 layout_mode = 2
 size_flags_horizontal = 0
+[node name="Newspaper" parent="GameHUD" unique_id=1978277612 instance=ExtResource("17_5v6r0")]
+visible = false
 
 [node name="ProgressBar" type="ProgressBar" parent="GameHUD" unique_id=194253526]
 offset_left = 1432.0
