@@ -2,6 +2,7 @@ extends CanvasLayer
 @onready var building_hp_bar: ProgressBar = $ProgressBar
 @onready var hp_bar_label: Label = building_hp_bar.get_node("HPLabel")
 @onready var money_label: Label = $MarginContainer/VBoxContainer/Button3/MoneyLabel
+@onready var cash_player: AudioStreamPlayer = $"../CashPlayer"
 var hp_difference
 @onready var dog_controller: DogController = $"../DogController"
 @onready var game: Game = $".."
@@ -100,33 +101,40 @@ func _on_dog_button_pressed() -> void:
 	dog_controller.spawn_dog()
 	game.dog_count += 1
 	game.current_money -= game.DOG_PRICES[game.dog_count -1]
+	cash_player.play()
 
 func _on_ball_button_pressed() -> void:
 	game.spawn_ball()
 	game.ball_count += 1
 	game.current_money -= game.BALL_PRICES[game.ball_count -1]
+	cash_player.play()
 
 func _on_faster_canon_button_pressed() -> void:
 	launcher.upgrade()
 	game.cannon_bought = true
 	game.current_money -= game.CANNON_UPGRADE_PRICE
+	cash_player.play()
 
 func _on_ball_damage_button_pressed() -> void:
 	game.ball_damage += game.BALL_DMG_INCREASE
 	game.ball_damage_count += 1
 	game.current_money -= game.BALL_DAMAGE_PRICES[game.ball_damage_count - 1]
+	cash_player.play()
 
 func _on_better_doghouse_button_pressed() -> void:
 	dog_controller.buy_villa()
 	game.villa_bought = true
 	game.current_money -= game.DOG_VILLA_PRICE
+	cash_player.play()
 
 func _on_better_dogfood_button_pressed() -> void:
 	dog_controller.buy_food()
 	game.food_bought = true
 	game.current_money -= game.DOG_FOOD_PRICE
+	cash_player.play()
 
 func _on_dog_backpack_button_pressed() -> void:
 	dog_controller.buy_backpacks()
 	game.backpack_bought = true
 	game.current_money -= game.BACKPACK_PRICE
+	cash_player.play()

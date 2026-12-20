@@ -19,6 +19,12 @@
 [ext_resource type="Texture2D" uid="uid://cr7af4i47w0qd" path="res://assets/dogs/pudel_backpack.png" id="17_tte5v"]
 [ext_resource type="Texture2D" uid="uid://bxc7f3vymyfvc" path="res://assets/dogs/windhung_backpack.png" id="18_y84d7"]
 [ext_resource type="Texture2D" uid="uid://ccmf0sl4u2ae2" path="res://assets/dogs/yorkie_backpack.png" id="19_e5m6c"]
+[ext_resource type="AudioStream" uid="uid://0bh8qu6i5ltl" path="res://assets/sfx/dog_sound01.wav" id="20_tte5v"]
+[ext_resource type="AudioStream" uid="uid://uio4wpx3ik1x" path="res://assets/sfx/dog_sound02.wav" id="21_y84d7"]
+[ext_resource type="AudioStream" uid="uid://dqb4vh4jvi5l4" path="res://assets/sfx/dog_sound03.wav" id="22_e5m6c"]
+[ext_resource type="AudioStream" uid="uid://ccuxg3db5y8yr" path="res://assets/sfx/dog_sound04.wav" id="23_uk2ty"]
+[ext_resource type="AudioStream" uid="uid://chxp4du0kemmb" path="res://assets/sfx/dog_sound05.wav" id="24_ruhkn"]
+[ext_resource type="AudioStream" uid="uid://c8oyc08whlsl5" path="res://assets/sfx/dog_sound06.wav" id="25_ksvg0"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_udfxp"]
 radius = 41.0
@@ -86,8 +92,23 @@ _data = {
 &"dog_walk": SubResource("Animation_jjqjt")
 }
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_4vuph"]
+random_pitch = 1.0811
+streams_count = 6
+stream_0/stream = ExtResource("20_tte5v")
+stream_0/weight = 10.0
+stream_1/stream = ExtResource("21_y84d7")
+stream_1/weight = 10.0
+stream_2/stream = ExtResource("22_e5m6c")
+stream_2/weight = 10.0
+stream_3/stream = ExtResource("23_uk2ty")
+stream_3/weight = 10.0
+stream_4/stream = ExtResource("24_ruhkn")
+stream_4/weight = 10.0
+stream_5/stream = ExtResource("25_ksvg0")
+
 [node name="Dog" type="Area2D" unique_id=1120779538 node_paths=PackedStringArray("dog_sprites", "walk_anim_player") groups=["dog"]]
-collision_layer = 0
+collision_layer = 2147483648
 collision_mask = 14
 script = ExtResource("1_dwjgf")
 dog_sprites = [NodePath("Beagle"), NodePath("Collie"), NodePath("Dalmatiner"), NodePath("Husky"), NodePath("Kleinspitz"), NodePath("Komondor"), NodePath("Pudel"), NodePath("Windhund"), NodePath("Yorkie")]
@@ -210,5 +231,10 @@ root_node = NodePath("../Beagle")
 libraries/ = SubResource("AnimationLibrary_ftcts")
 autoplay = &"dog_walk"
 
+[node name="BarkPlayer" type="AudioStreamPlayer" parent="." unique_id=1706785682]
+stream = SubResource("AudioStreamRandomizer_4vuph")
+max_polyphony = 5
+
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
+[connection signal="input_event" from="." to="." method="_on_input_event"]

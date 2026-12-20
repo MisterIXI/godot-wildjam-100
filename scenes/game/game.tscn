@@ -13,6 +13,7 @@
 [ext_resource type="StyleBox" uid="uid://b8se5jad74kwf" path="res://resources/button_box_pressed.tres" id="8_5jirj"]
 [ext_resource type="Texture2D" uid="uid://bmfclddi0trig" path="res://assets/steak.png" id="9_kp23o"]
 [ext_resource type="Texture2D" uid="uid://tj3050cr2evu" path="res://assets/hundehaus.png" id="10_5jirj"]
+[ext_resource type="AudioStream" uid="uid://5vch4ge60033" path="res://assets/sfx/cash_register_kaching_sound_effect.wav" id="11_4vuph"]
 [ext_resource type="Texture2D" uid="uid://b6ewofiovas1l" path="res://assets/essen.png" id="13_vaxfo"]
 [ext_resource type="Texture2D" uid="uid://rlt35txcawtl" path="res://assets/z_white.png" id="15_otnwt"]
 [ext_resource type="AudioStream" uid="uid://dhj8rlhqodrql" path="res://assets/sfx/ball_hit04.wav" id="16_3jaai"]
@@ -44,6 +45,8 @@ normal = Vector2(0, 1)
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kelw5"]
 size = Vector2(907.5, 31.697)
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_g28q7"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gpds0"]
 bg_color = Color(0, 1, 0, 1)
@@ -101,6 +104,11 @@ random_pitch = 1.1004422
 random_volume_offset_db = 1.35
 streams_count = 1
 stream_0/stream = ExtResource("24_1iff4")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_wdnak"]
+random_pitch = 1.1136146
+streams_count = 1
+stream_0/stream = ExtResource("11_4vuph")
 
 [node name="Game" type="Node2D" unique_id=1373740082 node_paths=PackedStringArray("ball_spawn_point", "dog_controller")]
 script = ExtResource("1_kp23o")
@@ -224,6 +232,7 @@ columns = 4
 layout_mode = 2
 size_flags_horizontal = 17
 theme = ExtResource("7_bdhmt")
+theme_override_sounds/pressed_sound = SubResource("AudioStreamRandomizer_g28q7")
 theme_override_font_sizes/font_size = 27
 text = "+1 Dog (??? $)"
 
@@ -231,6 +240,7 @@ text = "+1 Dog (??? $)"
 layout_mode = 2
 size_flags_horizontal = 17
 theme = ExtResource("7_bdhmt")
+theme_override_sounds/pressed_sound = SubResource("AudioStreamRandomizer_g28q7")
 theme_override_font_sizes/font_size = 27
 text = "+1 Ball (??? $)"
 
@@ -238,6 +248,7 @@ text = "+1 Ball (??? $)"
 layout_mode = 2
 size_flags_horizontal = 17
 theme = ExtResource("7_bdhmt")
+theme_override_sounds/pressed_sound = SubResource("AudioStreamRandomizer_g28q7")
 theme_override_font_sizes/font_size = 27
 text = "Faster Canon(??? $) "
 
@@ -245,6 +256,7 @@ text = "Faster Canon(??? $) "
 layout_mode = 2
 size_flags_horizontal = 17
 theme = ExtResource("7_bdhmt")
+theme_override_sounds/pressed_sound = SubResource("AudioStreamRandomizer_g28q7")
 theme_override_font_sizes/font_size = 27
 text = "+1 Ball damage (??? $)"
 
@@ -252,6 +264,7 @@ text = "+1 Ball damage (??? $)"
 layout_mode = 2
 size_flags_horizontal = 17
 theme = ExtResource("7_bdhmt")
+theme_override_sounds/pressed_sound = SubResource("AudioStreamRandomizer_g28q7")
 theme_override_font_sizes/font_size = 27
 text = "Better Doghouse (??? $)"
 
@@ -259,6 +272,7 @@ text = "Better Doghouse (??? $)"
 layout_mode = 2
 size_flags_horizontal = 17
 theme = ExtResource("7_bdhmt")
+theme_override_sounds/pressed_sound = SubResource("AudioStreamRandomizer_g28q7")
 theme_override_font_sizes/font_size = 27
 text = "Better Dogfood (??? $)"
 
@@ -266,6 +280,7 @@ text = "Better Dogfood (??? $)"
 layout_mode = 2
 size_flags_horizontal = 17
 theme = ExtResource("7_bdhmt")
+theme_override_sounds/pressed_sound = SubResource("AudioStreamRandomizer_g28q7")
 theme_override_font_sizes/font_size = 27
 text = "Dog backpack (??? $)"
 
@@ -361,7 +376,11 @@ volume_db = -5.423
 max_polyphony = 5
 bus = &"SFX"
 
-[node name="AudioStreamPlayer4" type="AudioStreamPlayer" parent="." unique_id=2089191747]
+[node name="CashPlayer" type="AudioStreamPlayer" parent="." unique_id=2089191747]
+stream = SubResource("AudioStreamRandomizer_wdnak")
+volume_db = -4.463
+max_polyphony = 5
+bus = &"SFX"
 
 [connection signal="pressed" from="GameHUD/MarginContainer/VBoxContainer/GridContainer/+DogButton" to="GameHUD" method="_on_dog_button_pressed"]
 [connection signal="pressed" from="GameHUD/MarginContainer/VBoxContainer/GridContainer/+BallButton" to="GameHUD" method="_on_ball_button_pressed"]

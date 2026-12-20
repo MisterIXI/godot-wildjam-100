@@ -22,6 +22,7 @@ var walking_paused: bool = false
 @onready var game: Game = $".."
 var food_available: bool = false
 @onready var munch_player: AudioStreamPlayer = $"../MunchPlayer"
+@onready var bark_player: AudioStreamPlayer = $"BarkPlayer"
 
 func _ready() -> void:
 	for sprite in dog_sprites:
@@ -156,3 +157,20 @@ func _on_area_entered(area: Area2D) -> void:
 			tween.finished.connect(go_sleep)
 		else:
 			tween.finished.connect(start_seeking)
+
+var scale_tween: Tween = null
+
+func _on_input_event(_viewport: Node, event: InputEvent, _shape_idx: int) -> void:
+	print(event)
+	if event is InputEventMouseButton:
+		if (event as InputEventMouseButton).button_index == MOUSE_BUTTON_LEFT:
+			if event.pressed:
+				bark_player.play()
+				if not (scale_tween and scale_tween.is_running()):
+					var prev_scale: Vector2 = my_sprite.scale
+					scale_tween = my_sprite.create_tween()
+					scale_tween.set_trans(Tween.TRANS_BOUNCE)
+					scale_tween.set_ease(Tween.EASE_IN_OUT)
+					scale_tween.tween_property(my_sprite, "scale", prev_scale * 0.9, 0.1)
+					scale_tween.tween_property(my_sprite, "scale", prev_scale, 0.1)
+	pass # Replace with function body.
