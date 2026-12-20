@@ -11,10 +11,10 @@ config_version=5
 [application]
 
 config/name="Farfetched"
-config/version="0.1.0"
-run/main_scene="uid://bgt1bcqw1a6jh"
+config/version="1.0"
+run/main_scene="uid://d1f5y15o42sdy"
 config/features=PackedStringArray("4.8", "Forward Plus")
-config/icon="uid://ccmf0sl4u2ae2"
+config/icon="uid://cdpbxsx615c4m"
 
 [audio]
 
