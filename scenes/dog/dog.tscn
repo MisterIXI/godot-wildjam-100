@@ -10,6 +10,15 @@
 [ext_resource type="Texture2D" uid="uid://dgoctsujumv1w" path="res://assets/dogs/pudel.png" id="6_3flqx"]
 [ext_resource type="Texture2D" uid="uid://cn78euall5fo8" path="res://assets/dogs/windhund.png" id="7_7less"]
 [ext_resource type="Texture2D" uid="uid://c1m3ew8uqv8lv" path="res://assets/dogs/yorkie.png" id="8_0w5a7"]
+[ext_resource type="Texture2D" uid="uid://c0h2x1nfce1ie" path="res://assets/dogs/beagle_backpack.png" id="11_1n6nl"]
+[ext_resource type="Texture2D" uid="uid://d4h6o7jwflrsf" path="res://assets/dogs/collie_backpack.png" id="12_8mv64"]
+[ext_resource type="Texture2D" uid="uid://bvntuj4q8yygw" path="res://assets/dogs/dalmatiner_backpack.png" id="13_85yq3"]
+[ext_resource type="Texture2D" uid="uid://c5i4jlbujblwh" path="res://assets/dogs/husky_backpack.png" id="14_3laq8"]
+[ext_resource type="Texture2D" uid="uid://x3rdta8s2bhu" path="res://assets/dogs/kleinspitz_backpack.png" id="15_i3cbu"]
+[ext_resource type="Texture2D" uid="uid://v04ejq145m0h" path="res://assets/dogs/komondor_backpack.png" id="16_g20nu"]
+[ext_resource type="Texture2D" uid="uid://cr7af4i47w0qd" path="res://assets/dogs/pudel_backpack.png" id="17_tte5v"]
+[ext_resource type="Texture2D" uid="uid://bxc7f3vymyfvc" path="res://assets/dogs/windhung_backpack.png" id="18_y84d7"]
+[ext_resource type="Texture2D" uid="uid://ccmf0sl4u2ae2" path="res://assets/dogs/yorkie_backpack.png" id="19_e5m6c"]
 
 [sub_resource type="CapsuleShape2D" id="CapsuleShape2D_udfxp"]
 radius = 41.0
@@ -140,6 +149,60 @@ offset = Vector2(0, -191)
 visible = false
 scale = Vector2(0.213, 0.213)
 texture = ExtResource("8_0w5a7")
+offset = Vector2(0, -200)
+
+[node name="BeagleBackpack" type="Sprite2D" parent="." unique_id=71962040]
+visible = false
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("11_1n6nl")
+offset = Vector2(0, -151)
+
+[node name="CollieBackpack" type="Sprite2D" parent="." unique_id=513489813]
+visible = false
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("12_8mv64")
+offset = Vector2(0, -178)
+
+[node name="DalmatinerBackpack" type="Sprite2D" parent="." unique_id=106708583]
+visible = false
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("13_85yq3")
+offset = Vector2(0, -194)
+
+[node name="HuskyBackpack" type="Sprite2D" parent="." unique_id=1398483553]
+visible = false
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("14_3laq8")
+offset = Vector2(0, -222)
+
+[node name="KleinspitzBackpack" type="Sprite2D" parent="." unique_id=1122620287]
+visible = false
+scale = Vector2(0.2, 0.2)
+texture = ExtResource("15_i3cbu")
+offset = Vector2(0, -193)
+
+[node name="KomondorBackpack" type="Sprite2D" parent="." unique_id=463839508]
+visible = false
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("16_g20nu")
+offset = Vector2(0, -175)
+
+[node name="PudelBackpack" type="Sprite2D" parent="." unique_id=2142992586]
+visible = false
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("17_tte5v")
+offset = Vector2(0, -196)
+
+[node name="WindhundBackpack" type="Sprite2D" parent="." unique_id=1656339915]
+visible = false
+scale = Vector2(0.3, 0.3)
+texture = ExtResource("18_y84d7")
+offset = Vector2(0, -191)
+
+[node name="YorkieBackpack" type="Sprite2D" parent="." unique_id=411009357]
+visible = false
+scale = Vector2(0.213, 0.213)
+texture = ExtResource("19_e5m6c")
 offset = Vector2(0, -200)
 
 [node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=497349260]
