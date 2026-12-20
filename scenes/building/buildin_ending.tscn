@@ -1,0 +1,106 @@
+[gd_scene format=3 uid="uid://cylevl40hilqq"]
+
+[ext_resource type="Texture2D" uid="uid://b541vtn16rrdo" path="res://assets/building.png" id="3_jp0ge"]
+[ext_resource type="Texture2D" uid="uid://cnvbdwprbn3ay" path="res://assets/rocket.png" id="4_u2i22"]
+[ext_resource type="Texture2D" uid="uid://bxkyocnhhd0jo" path="res://assets/effects/Explosion02HD_5x5.tga" id="5_wbo7m"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_n1q5f"]
+size = Vector2(535, 2557)
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_tmw05"]
+particle_flag_disable_z = true
+angle_min = -720.0
+angle_max = 720.0
+spread = 180.0
+initial_velocity_min = 236.95
+initial_velocity_max = 1000.0
+gravity = Vector3(0, 98, 0)
+scale_min = 0.19999999
+scale_max = 0.39999998
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_kc2tk"]
+particles_animation = true
+particles_anim_h_frames = 5
+particles_anim_v_frames = 5
+particles_anim_loop = false
+
+[sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_00bl3"]
+lifetime_randomness = 0.4
+particle_flag_disable_z = true
+emission_shape_scale = Vector3(300, 400, 1)
+emission_shape = 3
+emission_box_extents = Vector3(1, 1, 1)
+angle_min = -14.9999895
+angle_max = 15.0000105
+direction = Vector3(0, -0.465, 0)
+initial_velocity_min = 121.2
+initial_velocity_max = 211.09
+gravity = Vector3(0, 98, 0)
+anim_speed_min = 0.51
+anim_speed_max = 0.51
+
+[sub_resource type="Animation" id="Animation_p8amu"]
+resource_name = "B"
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ExplosionParticel:emitting")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="Animation" id="Animation_2xsiw"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath("ExplosionParticel:emitting")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [false]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_tmw05"]
+_data = {
+&"B": SubResource("Animation_p8amu"),
+&"RESET": SubResource("Animation_2xsiw")
+}
+
+[node name="BuildingEnding" type="StaticBody2D" unique_id=857132023 groups=["building"]]
+collision_layer = 8
+collision_mask = 0
+
+[node name="BuildingSprite" type="Sprite2D" parent="." unique_id=1298724845]
+texture = ExtResource("3_jp0ge")
+offset = Vector2(0, -384)
+
+[node name="BuildingCollider" type="CollisionShape2D" parent="." unique_id=1871415940]
+position = Vector2(0, -1278.5)
+shape = SubResource("RectangleShape2D_n1q5f")
+
+[node name="FireworkParticles2D" type="GPUParticles2D" parent="." unique_id=1897935567]
+position = Vector2(0, -408)
+emitting = false
+amount = 60
+texture = ExtResource("4_u2i22")
+process_material = SubResource("ParticleProcessMaterial_tmw05")
+
+[node name="ExplosionParticel" type="GPUParticles2D" parent="." unique_id=834851424]
+material = SubResource("CanvasItemMaterial_kc2tk")
+position = Vector2(0, -408)
+emitting = false
+amount = 30
+texture = ExtResource("5_wbo7m")
+process_material = SubResource("ParticleProcessMaterial_00bl3")
+
+[node name="AnimationPlayer" type="AnimationPlayer" parent="." unique_id=94674981]
+libraries/ = SubResource("AnimationLibrary_tmw05")
