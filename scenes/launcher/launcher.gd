@@ -1,6 +1,5 @@
 class_name Launcher
 extends Area2D
-const BALL_CD: float  = 0.5
 @export var canon_angle: Curve
 @export var canon_spread: Curve
 @export_range(1500., 2500.) var strength: float = 1500:
@@ -16,7 +15,8 @@ var rotating_downwards: bool = false
 @export var rotation_speed: float = 7.0
 @onready var parent = get_parent()
 var ball_debug_cd: float = 0.3
-var ball_cd: float = BALL_CD
+var ball_cd: float = 1.2
+var current_cd: float = ball_cd
 
 func _physics_process(delta: float) -> void:
 	# print("Going downwards: ", rotating_downwards, " | degrees: ", tube.rotation_degrees)
@@ -32,10 +32,10 @@ func _physics_process(delta: float) -> void:
 	if ball_debug_cd <= 0:
 		ball_debug_cd = 0.8
 	# 	loaded_balls += 1
-	ball_cd -= delta
-	if loaded_balls > 0 and ball_cd <= 0:
+	current_cd -= delta
+	if loaded_balls > 0 and current_cd <= 0:
 		loaded_balls -= 1
-		ball_cd = BALL_CD
+		current_cd = ball_cd
 		shoot_ball()
 
 func shoot_ball() -> void:
@@ -52,6 +52,9 @@ func shoot_ball() -> void:
 func add_balls(number: int) -> void:
 	loaded_balls += number
 
+func upgrade() -> void:
+	ball_cd = 0.3
+	pass
 
 # func _draw() -> void:
 # 	var angle: float = canon_angle.sample_baked(strength)

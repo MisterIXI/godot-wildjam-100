@@ -1,6 +1,6 @@
 class_name DogController
 extends Node
-
+@onready var game: Game = $".."
 @export var start_pos: Marker2D
 @export var dog_hut: Sprite2D
 @export var dog_villa: Sprite2D
@@ -16,8 +16,6 @@ extends Node
 var dog_sprite_count: int = 9
 var dogs: Array[Dog] = []
 var sleeping_dogs: int = 0
-var house_upgraded: bool = false
-var food_upgraded: bool = false
 var available_dogs: Array[StringName] = []
 
 
@@ -50,4 +48,18 @@ func spawn_dog() -> void:
 	dog.going_to_sleep.connect(_on_dog_sleeping)
 	dog.waking_up.connect(_on_dog_waking_up)
 	dog.global_position = spawn_point_dog.global_position
-	
+	if game.backpack_bought:
+		dog.add_backpack()
+
+
+func buy_backpacks() -> void:
+	for dog in dogs:
+		dog.add_backpack()
+
+func buy_villa() -> void:
+	dog_hut.hide()
+	dog_villa.show()
+
+func buy_food() -> void:
+	dog_food.hide()
+	dog_steak.show()

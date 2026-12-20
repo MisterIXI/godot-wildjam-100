@@ -36,6 +36,14 @@ normal = Vector2(0, 1)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kelw5"]
 size = Vector2(907.5, 31.697)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_gpds0"]
+bg_color = Color(0, 1, 0, 1)
+corner_radius_top_left = 6
+corner_radius_top_right = 6
+corner_radius_bottom_right = 6
+corner_radius_bottom_left = 6
+corner_detail = 6
+
 [sub_resource type="Curve" id="Curve_ftsea"]
 _data = [Vector2(0, 0.20716298), 0.0, 0.0, 0, 0, Vector2(1, 0), -0.6559105, 0.0, 0, 0]
 point_count = 2
@@ -125,8 +133,7 @@ sleep_particles = NodePath("../DogSleepParticles")
 dog_scene = ExtResource("6_5i0tg")
 spawn_point_dog = NodePath("../DogSpawnPoint")
 
-[node name="GameHUD" type="CanvasLayer" parent="." unique_id=714827087 node_paths=PackedStringArray("dog_button", "ball_button", "faster_canon_button", "ball_damage_button", "better_doghouse_button", "better_dogfood_button", "backpack_button", "dog_controller", "game")]
-
+[node name="GameHUD" type="CanvasLayer" parent="." unique_id=714827087 node_paths=PackedStringArray("dog_button", "ball_button", "faster_canon_button", "ball_damage_button", "better_doghouse_button", "better_dogfood_button", "backpack_button")]
 script = ExtResource("7_kp23o")
 dog_button = NodePath("MarginContainer/VBoxContainer/GridContainer/+DogButton")
 ball_button = NodePath("MarginContainer/VBoxContainer/GridContainer/+BallButton")
@@ -135,8 +142,6 @@ ball_damage_button = NodePath("MarginContainer/VBoxContainer/GridContainer/+1Bal
 better_doghouse_button = NodePath("MarginContainer/VBoxContainer/GridContainer/BetterDoghouseButton")
 better_dogfood_button = NodePath("MarginContainer/VBoxContainer/GridContainer/BetterDogfoodButton")
 backpack_button = NodePath("MarginContainer/VBoxContainer/GridContainer/DogBackpackButton")
-dog_controller = NodePath("../DogController")
-game = NodePath("..")
 
 [node name="MarginContainer" type="MarginContainer" parent="GameHUD" unique_id=1514595305]
 offset_left = 38.0
@@ -225,13 +230,36 @@ theme_override_font_sizes/font_size = 27
 text = "Dog backpack (??? $)"
 
 [node name="ProgressBar" type="ProgressBar" parent="GameHUD" unique_id=194253526]
-modulate = Color(0, 1, 0, 1)
 offset_left = 1432.0
 offset_top = 212.0
 offset_right = 1896.0
 offset_bottom = 262.0
-theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_color = Color(0, 1, 0, 1)
 theme_override_font_sizes/font_size = 30
+theme_override_styles/fill = SubResource("StyleBoxFlat_gpds0")
+max_value = 20000.0
+step = 1.0
+value = 1500.0
+rounded = true
+show_percentage = false
+
+[node name="HPLabel" type="Label" parent="GameHUD/ProgressBar" unique_id=1977820462]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -20.0
+offset_top = -11.5
+offset_right = 20.0
+offset_bottom = 11.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0, 0, 1)
+theme_override_constants/outline_size = 7
+theme_override_font_sizes/font_size = 42
+text = "20000"
 
 [node name="Hundevilla" type="Sprite2D" parent="." unique_id=1069159714]
 visible = false
@@ -272,8 +300,6 @@ texture = ExtResource("15_otnwt")
 explosiveness = 0.25
 process_material = SubResource("ParticleProcessMaterial_otnwt")
 
-[connection signal="pressed" from="GameHUD/MarginContainer/VBoxContainer/GridContainer/+DogButton" to="GameHUD" method="_on_dog_button_pressed"]
-[connection signal="pressed" from="GameHUD/MarginContainer/VBoxContainer/GridContainer/+BallButton" to="GameHUD" method="_on_ball_button_pressed"]
 [connection signal="pressed" from="GameHUD/MarginContainer/VBoxContainer/GridContainer/+DogButton" to="GameHUD" method="_on_dog_button_pressed"]
 [connection signal="pressed" from="GameHUD/MarginContainer/VBoxContainer/GridContainer/+BallButton" to="GameHUD" method="_on_ball_button_pressed"]
 [connection signal="pressed" from="GameHUD/MarginContainer/VBoxContainer/GridContainer/FasterCanonButton" to="GameHUD" method="_on_faster_canon_button_pressed"]

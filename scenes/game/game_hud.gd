@@ -1,9 +1,11 @@
 extends CanvasLayer
 @onready var building_hp_bar: ProgressBar = $ProgressBar
+@onready var hp_bar_label: Label = building_hp_bar.get_node("HPLabel")
 @onready var money_label: Label = $MarginContainer/VBoxContainer/Button3/MoneyLabel
 var hp_difference
 @onready var dog_controller: DogController = $"../DogController"
 @onready var game: Game = $".."
+@onready var launcher: Launcher = $"../Launcher"
 
 @export var dog_button: Button
 @export var ball_button: Button
@@ -13,139 +15,118 @@ var hp_difference
 @export var better_dogfood_button: Button
 @export var backpack_button: Button
 
+var building_bar_tween: Tween = null
+
 func _ready() -> void:
 	#Building hp bar setup
-	building_hp_bar.max_value = GameManager.starting_building_hit_points
-	building_hp_bar.value = GameManager.starting_building_hit_points
-	dog_button.text = "+1 Dog 0 $"
-	ball_button.text = "+1 Ball 0 $"
-	faster_canon_button.text = "Faster Canon " + str(GameManager.start_faster_canon_price) + " $"
-	ball_damage_button.text = "+1 Ball damage " + str(GameManager.start_damage_price) + " $"
-	better_doghouse_button.text = "Better Doghouse " + str(GameManager.start_doghouse_price) + " $"
-	better_dogfood_button.text = "Better Dogfood " + str(GameManager.start_dogfood_price) + " $"
-	backpack_button.text = "Dog backpack " + str(GameManager.start_back_pack_price) + " $"
-	GameManager.money_changed.connect(update_upgrade_buttons)
+	building_hp_bar.max_value = game.BUILDING_START_HP
+	building_hp_bar.value = 0
+	game.money_changed.connect(update_upgrade_buttons)
+	game.building_damaged.connect(_on_building_damaged)
+	_on_building_damaged()
 	update_upgrade_buttons()
 
 
-func update_upgrade_buttons() -> void:
-	money_label.text = str(GameManager.current_money) + "$"
-	if building_hp_bar.value > GameManager.current_building_hit_points:
-		hp_difference =  building_hp_bar.value - GameManager.current_building_hit_points
-		building_hp_bar.value -= hp_difference *0.1
+func _on_building_damaged() -> void:
+	if building_bar_tween and building_bar_tween.is_running():
+		building_bar_tween.kill()
+	building_bar_tween = building_hp_bar.create_tween()
+	building_bar_tween.set_ease(Tween.EASE_OUT)
+	building_bar_tween.tween_method(func(x):
+		building_hp_bar.value = x
+		hp_bar_label.text = str(int(x))
+	, building_hp_bar.value, game.building_hp, 0.5)
 
-	if GameManager.current_money < GameManager.dog_price:
+func update_upgrade_buttons() -> void:
+	money_label.text = str(game.current_money) + " $"
+	if game.dog_count >= game.DOG_PRICES.size():
+		dog_button.text = "SOLD OUT"
 		dog_button.disabled = true
 	else:
-		dog_button.disabled = false
+		var price: int = game.DOG_PRICES[game.dog_count]
+		dog_button.text = "+1 Dog " + str(price) + " $"
+		dog_button.disabled = game.current_money < price
 
-	if GameManager.current_money < GameManager.ball_price:
+	if game.ball_count >= game.BALL_PRICES.size():
+		ball_button.text = "SOLD OUT"
 		ball_button.disabled = true
 	else:
-		ball_button.disabled = false
+		var price: int = game.BALL_PRICES[game.ball_count]
+		ball_button.text = "+1 Ball " + str(price) + " $"
+		ball_button.disabled = game.current_money < price
 
-	if GameManager.current_money < GameManager.faster_canon_price:
+	if game.cannon_bought:
+		faster_canon_button.text = "SOLD OUT"
 		faster_canon_button.disabled = true
 	else:
-		faster_canon_button.disabled = false
-
-	if GameManager.current_money < GameManager.ball_damage_price:
+		var price: int = game.CANNON_UPGRADE_PRICE
+		faster_canon_button.text = "Better cannon " + str(price) + " $"
+		faster_canon_button.disabled = game.current_money < price
+	
+	if game.ball_damage_count >= game.BALL_DAMAGE_PRICES.size():
+		ball_damage_button.text = "SOLD OUT"
 		ball_damage_button.disabled = true
 	else:
-		ball_damage_button.disabled = false
-
-	if GameManager.current_money < GameManager.doghouse_price:
+		var price: int = game.BALL_DAMAGE_PRICES[game.ball_damage_count]
+		ball_damage_button.text = "+2 Ball Damage " + str(price) + " $"
+		ball_damage_button.disabled = game.current_money < price
+	
+	if game.villa_bought:
+		better_doghouse_button.text = "SOLD OUT"
 		better_doghouse_button.disabled = true
 	else:
-		better_doghouse_button.disabled = false
-		
-	if GameManager.current_money < GameManager.dogfood_price:
+		var price: int = game.DOG_VILLA_PRICE
+		better_doghouse_button.text = "Better Doghouse " + str(price) + " $"
+		better_doghouse_button.disabled = game.current_money < price
+
+	if game.food_bought:
+		better_dogfood_button.text = "SOLD OUT"
 		better_dogfood_button.disabled = true
 	else:
-		better_dogfood_button.disabled = false
-		
-	if GameManager.current_money < GameManager.back_pack_price:
+		var price: int = game.DOG_FOOD_PRICE
+		better_dogfood_button.text = "Better Dogfood " + str(price) + " $"
+		better_dogfood_button.disabled = game.current_money < price
+	
+	if game.backpack_bought:
+		backpack_button.text = "SOLD OUT"
 		backpack_button.disabled = true
 	else:
-		backpack_button.disabled = false
+		var price: int = game.BACKPACK_PRICE
+		backpack_button.text = "Dog Backpack " + str(price) + " $"
+		backpack_button.disabled = game.current_money < price
 		
-
 
 func _on_dog_button_pressed() -> void:
 	dog_controller.spawn_dog()
-	if GameManager.dog_price == 0:
-		GameManager.dog_price = GameManager.start_dog_price
-		dog_button.disabled = true
-	else: 
-		if GameManager.current_money >= GameManager.dog_price:
-			GameManager.current_money -= GameManager.dog_price
-			GameManager.dog_price *= GameManager.dog_price_modififier
-			GameManager.dog_price = int(GameManager.dog_price)
-	dog_button.text = "+1 Dog " + str(GameManager.dog_price) + " $"
+	game.dog_count += 1
+	game.current_money -= game.DOG_PRICES[game.dog_count -1]
 
 func _on_ball_button_pressed() -> void:
 	game.spawn_ball()
-	if GameManager.ball_price == 0:
-		GameManager.ball_price = GameManager.start_ball_price
-		ball_button.disabled = true
-	else:
-		if GameManager.current_money >= GameManager.ball_price:
-			GameManager.current_money -= GameManager.ball_price
-			GameManager.ball_price *= GameManager.ball_price_modififier
-			GameManager.ball_price = int(GameManager.ball_price)
-	ball_button.text = "+1 Ball " + str(GameManager.ball_price) + " $"
+	game.ball_count += 1
+	game.current_money -= game.BALL_PRICES[game.ball_count -1]
 
 func _on_faster_canon_button_pressed() -> void:
-		#Upgrade thing here pls
-	if GameManager.current_money >= GameManager.faster_canon_price:
-		GameManager.current_money -= GameManager.doghouse_price
-		GameManager.faster_canon_price *= GameManager.faster_canon_price_modififier
-		GameManager.faster_canon_price = int(GameManager.faster_canon_price)
-		faster_canon_button.text = "Faster Canon " + str(GameManager.faster_canon_price) + " $"
+	launcher.upgrade()
+	game.cannon_bought = true
+	game.current_money -= game.CANNON_UPGRADE_PRICE
 
 func _on_ball_damage_button_pressed() -> void:
-	if GameManager.current_money >= GameManager.ball_damage_price:
-		GameManager.current_ball_damage += GameManager.ball_damage_increase
-		GameManager.current_money -= GameManager.ball_damage_price
-		GameManager.ball_damage_price *= GameManager.ball_damage_price_modififier
-		GameManager.ball_damage_price = int(GameManager.ball_damage_price)
-		ball_damage_button.text = "+1 Ball damage " + str(GameManager.ball_damage_price) + " $"
-	
+	game.ball_damage += game.BALL_DMG_INCREASE
+	game.ball_damage_count += 1
+	game.current_money -= game.BALL_DAMAGE_PRICES[game.ball_damage_count - 1]
 
-
-# func _on_dog_button_pressed() -> void:
-# 	GameManager.current_money -= GameManager.dog_price
-# 	dog_controller.spawn_dog()
-# 	dog_button.text = "+1 Dog " + str(GameManager.start_dog_price) + " $"
-
-
-
-# func _on_ball_button_pressed() -> void:
-# 	GameManager.current_money -= GameManager.ball_price
-	
-#Funcioniert noch nicht
 func _on_better_doghouse_button_pressed() -> void:
-	#Upgrade thing here pls
-	if GameManager.current_money >= GameManager.doghouse_price:
-		GameManager.current_money -= GameManager.doghouse_price
-		GameManager.doghouse_price *= GameManager.doghouse_price_modififier
-		GameManager.doghouse_price = int(GameManager.doghouse_price)
-		better_doghouse_button.text = "Better Doghouse " + str(GameManager.doghouse_price) + " $"
+	dog_controller.buy_villa()
+	game.villa_bought = true
+	game.current_money -= game.DOG_VILLA_PRICE
 
-#Funcioniert noch nicht
 func _on_better_dogfood_button_pressed() -> void:
-	#Upgrade thing here pls
-	if GameManager.current_money >= GameManager.dogfood_price:
-		GameManager.current_money -= GameManager.dogfood_price
-		GameManager.dogfood_price *= GameManager.dogfood_price_modififier
-		GameManager.dogfood_price = int(GameManager.dogfood_price)
-		better_dogfood_button.text = "Better Dogfood " + str(GameManager.dogfood_price) + " $"
-		
-#Funcioniert noch nicht
+	dog_controller.buy_food()
+	game.food_bought = true
+	game.current_money -= game.DOG_FOOD_PRICE
+
 func _on_dog_backpack_button_pressed() -> void:
-		#Upgrade thing here pls
-	if GameManager.current_money >= GameManager.back_pack_price:
-		GameManager.current_money -= GameManager.back_pack_price
-		GameManager.back_pack_price *= GameManager.back_pack_price_modififier
-		GameManager.back_pack_price = int(GameManager.back_pack_price)
-		backpack_button.text = "Dog backpack " + str(GameManager.back_pack_price) + " $"
+	dog_controller.buy_backpacks()
+	game.backpack_bought = true
+	game.current_money -= game.BACKPACK_PRICE

@@ -5,7 +5,7 @@ var particle_emitters: Array[GPUParticles2D] = []
 @onready var building_sprite: Sprite2D = $"BuildingSprite"
 var wiggle_tween: Tween = null
 const PARTICLE_EMITTER_COUNT: int = 15
-
+@onready var game: Game = $".."
 
 
 func _ready() -> void:
@@ -16,7 +16,7 @@ func _ready() -> void:
 
 
 
-func _impact_wiggle(ball_strength: float) -> void:
+func _impact_wiggle() -> void:
 	if wiggle_tween:
 		wiggle_tween.kill()
 	wiggle_tween = create_tween()
@@ -29,12 +29,13 @@ func _particle_at_pos(ball_strength: float, pos: Vector2) -> void:
 	# skip particle if busy
 	if not particle_emitters.front().emitting:
 		var emitter: GPUParticles2D = particle_emitters.pop_front()
-		emitter.amount_ratio = max(0.3, 300 / ball_strength)
+		emitter.amount_ratio = max(0.3, 20 / ball_strength)
 		emitter.global_position = pos
 		emitter.emitting = true
 		particle_emitters.push_back(emitter)
 
-func ball_hit(ball_strength: float, impact_pos: Vector2) -> void:
-	_particle_at_pos(ball_strength, impact_pos)
-	_impact_wiggle(ball_strength)
-	pass
+func ball_hit(impact_pos: Vector2) -> void:
+	game.building_hp -= game.ball_damage
+	_particle_at_pos(game.ball_damage, impact_pos)
+	_impact_wiggle()
+	game.current_money += game.ball_damage

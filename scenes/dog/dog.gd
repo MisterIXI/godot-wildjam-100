@@ -10,7 +10,7 @@ var has_backpack: bool = false
 var is_seeking: bool = true
 var has_balls: int = 0
 var sleep_time: float = 3
-var speed: float = 100
+var speed: float = 250
 var anim_playing: Tween = null
 signal finished_fetching
 var walking_anim: Tween = null
@@ -19,7 +19,7 @@ var trips_left: int = 1
 signal going_to_sleep
 signal waking_up
 var walking_paused: bool = false
-
+@onready var game: Game = $".."
 var food_available: bool = false
 
 func _ready() -> void:
@@ -28,7 +28,7 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
-	var movement = Vector2.RIGHT * speed * delta
+	var movement = Vector2.RIGHT * speed * delta * (1.5 if game.food_bought else 1.)
 	if not is_seeking:
 		movement *= -1
 	if not walking_paused and not is_animation_playing():
@@ -42,8 +42,12 @@ func face_left() -> void:
 
 func add_backpack() -> void:
 	if not my_sprite.name.ends_with("Backpack"):
+		my_sprite.hide()
 		my_sprite = get_node(my_sprite.name + "Backpack")
+		my_sprite.show()
 		has_backpack = true
+
+
 func is_animation_playing() -> bool:
 	if anim_playing and anim_playing.is_running():
 		return true
@@ -96,7 +100,7 @@ func go_sleep() -> Tween:
 	anim_playing.tween_callback(going_to_sleep.emit)
 	anim_playing.tween_callback(
 		func():
-			get_tree().create_timer(sleep_time).timeout.connect(go_eat)
+			get_tree().create_timer(6 if not game.villa_bought else 3).timeout.connect(go_eat)
 	)
 	return anim_playing
 
@@ -104,12 +108,11 @@ func go_eat() -> Tween:
 	if anim_playing:
 		anim_playing.kill()
 	face_right()
-	print("what")
 	show()
 	start_seeking()
 	var seeking_mult:float = 1 if is_seeking else -1
 	waking_up.emit()
-
+	trips_left = 1 if not game.villa_bought else 3
 	anim_playing = create_tween()
 	anim_playing.tween_property(self, "global_position", dog_hut_pos + Vector2.DOWN * 50, 0.7)
 	anim_playing.parallel()
@@ -128,22 +131,22 @@ func _on_body_entered(body: Node2D) -> void:
 	elif body.is_in_group("ball"):
 		if body.is_queued_for_deletion():
 			return
-		if has_balls < (2 if has_backpack else 1):
+		if has_balls < (3 if has_backpack else 1):
 			body.queue_free()
 			play_pickup_anim()
 			has_balls += 1
-			if has_balls >= (2 if has_backpack else 1):
+			if has_balls >= (3 if has_backpack else 1):
 				anim_playing.finished.connect(stop_seeking)
 
 
 func _on_area_entered(area: Area2D) -> void:
 	if area.is_in_group("launcher") and not is_seeking:
-		print("what2")
 		(area as Launcher).add_balls(has_balls)
 		has_balls = 0
 		finished_fetching.emit()
 		trips_left -= 1
+		var tween = play_pickup_anim()
 		if trips_left <= 0:
-			go_sleep()
+			tween.finished.connect(go_sleep)
 		else:
-			start_seeking()
+			tween.finished.connect(start_seeking)

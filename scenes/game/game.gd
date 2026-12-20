@@ -5,14 +5,48 @@ extends Node2D
 @export var ball_spawn_point: Marker2D
 @export var dog_controller: DogController
 
-func _ready() -> void:
-	spawn_ball()
-	spawn_ball()
-	spawn_ball()
-	spawn_ball()
-	dog_controller.spawn_dog()
-	dog_controller.spawn_dog()
+var current_money: int = 0:
+	set(x):
+		current_money = x
+		money_changed.emit()
 
+signal money_changed
+
+var ball_damage: int = 10
+const BALL_DMG_INCREASE = 2
+const DOG_FOOD_SPEED_MULT = 1.5
+
+
+var dog_count: int = 0
+var ball_count: int = 0
+var ball_damage_count: int = 0
+var villa_bought: bool = false
+var food_bought: bool = false
+var cannon_bought: bool = false
+var backpack_bought: bool = false
+
+const DOG_PRICES: Array[int] = [0, 20, 29, 42, 60, 88, 128, 185, 269, 390]
+const BALL_PRICES: Array[int] = [0, 0, 0, 12, 13, 15, 16, 18, 21, 23, 26, 29, 33, 37, 41, 46, 52, 58, 65, 73, 82, 92, 103, 115, 129, 145, 162, 182, 204, 228, 255, 286, 320]
+const BALL_DAMAGE_PRICES: Array[int] = [80, 136, 231, 393, 668, 1120, 1465, 1712]
+const DOG_VILLA_PRICE: int = 240
+const DOG_FOOD_PRICE: int = 400
+const CANNON_UPGRADE_PRICE: int = 1000
+const BACKPACK_PRICE: int = 1400
+
+const BUILDING_START_HP: int = 20000
+var building_hp: int = BUILDING_START_HP:
+	set(x):
+		building_hp = x
+		building_damaged.emit()
+
+signal building_damaged
+
+func _ready() -> void:
+	building_damaged.connect(_on_building_damaged)
+
+func _on_building_damaged() -> void:
+	if building_hp <= 0:
+		print("end the game")
 
 func spawn_ball() -> void:
 	var ball: Ball = ball_scene.instantiate()
