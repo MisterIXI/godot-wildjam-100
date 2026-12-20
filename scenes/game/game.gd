@@ -33,7 +33,7 @@ const DOG_FOOD_PRICE: int = 400
 const CANNON_UPGRADE_PRICE: int = 1000
 const BACKPACK_PRICE: int = 1400
 
-const BUILDING_START_HP: int = 20000
+const BUILDING_START_HP: int = 2
 var building_hp: int = BUILDING_START_HP:
 	set(x):
 		building_hp = x
@@ -41,12 +41,20 @@ var building_hp: int = BUILDING_START_HP:
 
 signal building_damaged
 
+@onready var building: Building = $Building
+@onready var building_ending: StaticBody2D = $BuildingEnding
+@onready var animation_player: AnimationPlayer = $BuildingEnding/AnimationPlayer
+@onready var hp_label: Label = $GameHUD/ProgressBar/HPLabel
+
 func _ready() -> void:
 	building_damaged.connect(_on_building_damaged)
 
 func _on_building_damaged() -> void:
 	if building_hp <= 0:
-		print("end the game")
+		hp_label.visible = false
+		building.visible = false
+		building_ending.visible = true
+		animation_player.play("EndingExplosion")
 
 func spawn_ball() -> void:
 	var ball: Ball = ball_scene.instantiate()
@@ -54,3 +62,4 @@ func spawn_ball() -> void:
 	ball.global_position = ball_spawn_point.global_position + Vector2.RIGHT * randf() * 300.
 	ball.linear_velocity.x = randf() * 300 + 100
 	ball.toggle_collision_state()
+	

@@ -4,9 +4,6 @@
 [ext_resource type="Texture2D" uid="uid://cnvbdwprbn3ay" path="res://assets/rocket.png" id="4_u2i22"]
 [ext_resource type="Texture2D" uid="uid://bxkyocnhhd0jo" path="res://assets/effects/Explosion02HD_5x5.tga" id="5_wbo7m"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_n1q5f"]
-size = Vector2(535, 2557)
-
 [sub_resource type="ParticleProcessMaterial" id="ParticleProcessMaterial_tmw05"]
 particle_flag_disable_z = true
 angle_min = -720.0
@@ -39,8 +36,9 @@ gravity = Vector3(0, 98, 0)
 anim_speed_min = 0.51
 anim_speed_max = 0.51
 
-[sub_resource type="Animation" id="Animation_p8amu"]
-resource_name = "B"
+[sub_resource type="Animation" id="Animation_modr3"]
+resource_name = "EndingExplosion"
+length = 3.0000000000000004
 tracks/0/type = "value"
 tracks/0/imported = false
 tracks/0/enabled = true
@@ -51,7 +49,19 @@ tracks/0/keys = {
 "times": PackedFloat32Array(0),
 "transitions": PackedFloat32Array(1),
 "update": 1,
-"values": [false]
+"values": [true]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FireworkParticles2D:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
 }
 
 [sub_resource type="Animation" id="Animation_2xsiw"]
@@ -68,10 +78,22 @@ tracks/0/keys = {
 "update": 1,
 "values": [false]
 }
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("FireworkParticles2D:emitting")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
 
 [sub_resource type="AnimationLibrary" id="AnimationLibrary_tmw05"]
 _data = {
-&"B": SubResource("Animation_p8amu"),
+&"EndingExplosion": SubResource("Animation_modr3"),
 &"RESET": SubResource("Animation_2xsiw")
 }
 
@@ -83,13 +105,8 @@ collision_mask = 0
 texture = ExtResource("3_jp0ge")
 offset = Vector2(0, -384)
 
-[node name="BuildingCollider" type="CollisionShape2D" parent="." unique_id=1871415940]
-position = Vector2(0, -1278.5)
-shape = SubResource("RectangleShape2D_n1q5f")
-
 [node name="FireworkParticles2D" type="GPUParticles2D" parent="." unique_id=1897935567]
 position = Vector2(0, -408)
-emitting = false
 amount = 60
 texture = ExtResource("4_u2i22")
 process_material = SubResource("ParticleProcessMaterial_tmw05")
