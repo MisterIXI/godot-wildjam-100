@@ -18,16 +18,28 @@ var dogs: Array[Dog] = []
 var sleeping_dogs: int = 0
 var available_dogs: Array[StringName] = []
 
+@onready var snore_player: AudioStreamPlayer = $"../SnorePlayer"
+
+func _ready() -> void:
+	snore_player.finished.connect(_on_snore_finished)
 
 func _on_dog_sleeping() -> void:
 	sleeping_dogs += 1
 	if sleeping_dogs == 1:
 		sleep_particles.emitting = true
-	
+		if not snore_player.playing:
+			snore_player.play()
+
+func _on_snore_finished() -> void:
+	if sleeping_dogs >= 1:
+		if not snore_player.playing:
+			snore_player.play()
+
 func _on_dog_waking_up() -> void:
 	sleeping_dogs -= 1
 	if sleeping_dogs <= 0:
 		sleep_particles.emitting = false
+		snore_player.stop()
 
 func spawn_dog() -> void:
 	var dog: Dog = dog_scene.instantiate()

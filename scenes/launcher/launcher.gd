@@ -17,6 +17,8 @@ var rotating_downwards: bool = false
 var ball_debug_cd: float = 0.3
 var ball_cd: float = 1.2
 var current_cd: float = ball_cd
+@onready var fump_player: AudioStreamPlayer = $"../FumpPlayer"
+
 
 func _physics_process(delta: float) -> void:
 	# print("Going downwards: ", rotating_downwards, " | degrees: ", tube.rotation_degrees)
@@ -47,6 +49,7 @@ func shoot_ball() -> void:
 	ball.global_position = tube.global_position
 	ball.rotation = tube.rotation
 	ball.apply_impulse(ball.transform.x * strength)
+	fump_player.play()
 	# get_tree().create_timer(2.5).timeout.connect(ball.queue_free)
 
 func add_balls(number: int) -> void:

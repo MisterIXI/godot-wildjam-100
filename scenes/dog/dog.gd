@@ -21,6 +21,7 @@ signal waking_up
 var walking_paused: bool = false
 @onready var game: Game = $".."
 var food_available: bool = false
+@onready var munch_player: AudioStreamPlayer = $"../MunchPlayer"
 
 func _ready() -> void:
 	for sprite in dog_sprites:
@@ -119,6 +120,11 @@ func go_eat() -> Tween:
 	anim_playing.tween_property(self, "scale", Vector2.ONE, 0.5)
 	anim_playing.tween_property(self, "global_position", food_pos + Vector2.LEFT * 100, 1)
 	anim_playing.tween_property(my_sprite, "rotation_degrees",30 * seeking_mult, 0.2)
+	anim_playing.parallel().tween_callback(munch_player.play)
+	anim_playing.tween_property(my_sprite, "rotation_degrees",20 * seeking_mult, 0.1)
+	anim_playing.tween_property(my_sprite, "rotation_degrees",30 * seeking_mult, 0.1)
+	anim_playing.tween_property(my_sprite, "rotation_degrees",20 * seeking_mult, 0.1)
+	anim_playing.tween_property(my_sprite, "rotation_degrees",30 * seeking_mult, 0.1)
 	anim_playing.tween_property(my_sprite, "rotation_degrees",0, 0.3)
 	anim_playing.tween_property(self, "global_position", start_pos, 1)
 	anim_playing.tween_callback(set_deferred.bind("collision_mask", 14))

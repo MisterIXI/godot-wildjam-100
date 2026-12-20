@@ -15,6 +15,15 @@
 [ext_resource type="Texture2D" uid="uid://tj3050cr2evu" path="res://assets/hundehaus.png" id="10_5jirj"]
 [ext_resource type="Texture2D" uid="uid://b6ewofiovas1l" path="res://assets/essen.png" id="13_vaxfo"]
 [ext_resource type="Texture2D" uid="uid://rlt35txcawtl" path="res://assets/z_white.png" id="15_otnwt"]
+[ext_resource type="AudioStream" uid="uid://dhj8rlhqodrql" path="res://assets/sfx/ball_hit04.wav" id="16_3jaai"]
+[ext_resource type="AudioStream" uid="uid://dx4is0ug26avd" path="res://assets/sfx/Sleep01.wav" id="17_1iff4"]
+[ext_resource type="AudioStream" uid="uid://rtmjhjb6bclt" path="res://assets/sfx/Sleep02.wav" id="18_4vuph"]
+[ext_resource type="AudioStream" uid="uid://dnvg1l6in04j3" path="res://assets/sfx/Sleep03.wav" id="19_wdnak"]
+[ext_resource type="AudioStream" uid="uid://bl5ycbkklcvyt" path="res://assets/sfx/Sleep04.wav" id="20_h48ew"]
+[ext_resource type="AudioStream" uid="uid://bnit47ucl1yju" path="res://assets/sfx/Sleep05.wav" id="21_fty5b"]
+[ext_resource type="AudioStream" uid="uid://bga0s2w0mht1l" path="res://assets/sfx/food01.wav" id="22_l2dhg"]
+[ext_resource type="AudioStream" uid="uid://mh125w4qojec" path="res://assets/sfx/food04.wav" id="23_firvq"]
+[ext_resource type="AudioStream" uid="uid://iosx3hhmnrks" path="res://assets/sfx/fump.wav" id="24_1iff4"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_5a6bx"]
 bounce = 0.13
@@ -61,6 +70,37 @@ initial_velocity_min = 24.67
 initial_velocity_max = 71.36
 gravity = Vector3(0, -98, 0)
 scale_curve = SubResource("CurveTexture_pg2xm")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_4l27y"]
+random_pitch = 1.2598482
+random_volume_offset_db = 6.16
+streams_count = 1
+stream_0/stream = ExtResource("16_3jaai")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_hhfhj"]
+random_pitch = 1.2852806
+random_volume_offset_db = 1.18
+streams_count = 5
+stream_0/stream = ExtResource("17_1iff4")
+stream_1/stream = ExtResource("18_4vuph")
+stream_2/stream = ExtResource("19_wdnak")
+stream_3/stream = ExtResource("20_h48ew")
+stream_4/stream = ExtResource("21_fty5b")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_qmnss"]
+playback_mode = 1
+random_pitch = 1.3400158
+random_volume_offset_db = 1.81
+streams_count = 2
+stream_0/stream = ExtResource("22_l2dhg")
+stream_0/weight = 2.062
+stream_1/stream = ExtResource("23_firvq")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_li7vd"]
+random_pitch = 1.1004422
+random_volume_offset_db = 1.35
+streams_count = 1
+stream_0/stream = ExtResource("24_1iff4")
 
 [node name="Game" type="Node2D" unique_id=1373740082 node_paths=PackedStringArray("ball_spawn_point", "dog_controller")]
 script = ExtResource("1_kp23o")
@@ -299,6 +339,29 @@ amount = 5
 texture = ExtResource("15_otnwt")
 explosiveness = 0.25
 process_material = SubResource("ParticleProcessMaterial_otnwt")
+
+[node name="BallHitPlayer" type="AudioStreamPlayer" parent="." unique_id=851386530]
+stream = SubResource("AudioStreamRandomizer_4l27y")
+volume_db = -6.174
+max_polyphony = 10
+bus = &"SFX"
+
+[node name="SnorePlayer" type="AudioStreamPlayer" parent="." unique_id=1354420748]
+stream = SubResource("AudioStreamRandomizer_hhfhj")
+volume_db = -7.393
+bus = &"SFX"
+
+[node name="MunchPlayer" type="AudioStreamPlayer" parent="." unique_id=1304176852]
+stream = SubResource("AudioStreamRandomizer_qmnss")
+volume_db = -4.107
+
+[node name="FumpPlayer" type="AudioStreamPlayer" parent="." unique_id=1669442239]
+stream = SubResource("AudioStreamRandomizer_li7vd")
+volume_db = -5.423
+max_polyphony = 5
+bus = &"SFX"
+
+[node name="AudioStreamPlayer4" type="AudioStreamPlayer" parent="." unique_id=2089191747]
 
 [connection signal="pressed" from="GameHUD/MarginContainer/VBoxContainer/GridContainer/+DogButton" to="GameHUD" method="_on_dog_button_pressed"]
 [connection signal="pressed" from="GameHUD/MarginContainer/VBoxContainer/GridContainer/+BallButton" to="GameHUD" method="_on_ball_button_pressed"]

@@ -6,7 +6,7 @@ var particle_emitters: Array[GPUParticles2D] = []
 var wiggle_tween: Tween = null
 const PARTICLE_EMITTER_COUNT: int = 15
 @onready var game: Game = $".."
-
+@onready var ball_hit_player: AudioStreamPlayer = $"../BallHitPlayer"
 
 func _ready() -> void:
 	for i in range(PARTICLE_EMITTER_COUNT):
@@ -38,4 +38,5 @@ func ball_hit(impact_pos: Vector2) -> void:
 	game.building_hp -= game.ball_damage
 	_particle_at_pos(game.ball_damage, impact_pos)
 	_impact_wiggle()
+	ball_hit_player.play()
 	game.current_money += game.ball_damage
