@@ -1,0 +1,166 @@
+[gd_scene format=3 uid="uid://d1wn54h80lko"]
+
+[ext_resource type="Script" uid="uid://cta4afiev1yik" path="res://scenes/game_hud/newspaper.gd" id="1_d0ow8"]
+[ext_resource type="Texture2D" uid="uid://bs8ywcsvc0xnj" path="res://assets/Zeitung2.png" id="1_qq3uj"]
+[ext_resource type="Texture2D" uid="uid://djlrnxogygu58" path="res://assets/zeitung-bild1.png" id="2_d0ow8"]
+[ext_resource type="FontFile" uid="uid://ba3624sgeingu" path="res://assets/ui/Roman_New_Times.otf" id="3_v38q5"]
+[ext_resource type="Theme" uid="uid://ccjtcmy78ajnw" path="res://resources/hud_theme.tres" id="4_1awof"]
+
+[sub_resource type="Animation" id="Animation_qq3uj"]
+resource_name = "News intro"
+length = 3.0000000000000004
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 5
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0, 1.9, 2.9),
+"transitions": PackedFloat32Array(1, 1, 1),
+"update": 0,
+"values": [Vector2(-7, -1101), Vector2(-7, -1101), Vector2(-7, 0)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0, 2.9333334),
+"transitions": PackedFloat32Array(1, 1),
+"update": 1,
+"values": [false, true]
+}
+
+[sub_resource type="Animation" id="Animation_d0ow8"]
+length = 0.001
+tracks/0/type = "value"
+tracks/0/imported = false
+tracks/0/enabled = true
+tracks/0/path = NodePath(".:position")
+tracks/0/interp = 1
+tracks/0/loop_wrap = true
+tracks/0/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 0,
+"values": [Vector2(-6.999939, -3)]
+}
+tracks/1/type = "value"
+tracks/1/imported = false
+tracks/1/enabled = true
+tracks/1/path = NodePath("ColorRect:visible")
+tracks/1/interp = 1
+tracks/1/loop_wrap = true
+tracks/1/keys = {
+"times": PackedFloat32Array(0),
+"transitions": PackedFloat32Array(1),
+"update": 1,
+"values": [true]
+}
+
+[sub_resource type="AnimationLibrary" id="AnimationLibrary_v38q5"]
+_data = {
+&"News intro": SubResource("Animation_qq3uj"),
+&"RESET": SubResource("Animation_d0ow8")
+}
+
+[node name="Newspaper" type="Control" unique_id=1978277612]
+z_index = 10
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -6.999939
+offset_top = -3.0
+offset_right = -7.0
+offset_bottom = -3.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_d0ow8")
+menu = "uid://d1f5y15o42sdy"
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=631596634]
+layout_mode = 0
+offset_left = -5543.0
+offset_top = -4223.0
+offset_right = 7671.0
+offset_bottom = 5290.0
+color = Color(0, 0, 0, 1)
+
+[node name="TextureRect" type="TextureRect" parent="." unique_id=1767366444]
+layout_mode = 0
+offset_left = 371.0
+offset_top = 57.0
+offset_right = 1496.0
+offset_bottom = 1006.0
+texture = ExtResource("1_qq3uj")
+
+[node name="TextureRect2" type="TextureRect" parent="." unique_id=348320289]
+layout_mode = 0
+offset_left = 802.0
+offset_top = 295.0
+offset_right = 1441.0
+offset_bottom = 798.0
+texture = ExtResource("2_d0ow8")
+
+[node name="Label" type="Label" parent="." unique_id=2069604467]
+layout_mode = 0
+offset_left = 429.0
+offset_top = 254.0
+offset_right = 1497.0
+offset_bottom = 294.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+text = "A peaceful negotiation by a group of local dogs has changed the city's new years plans!"
+
+[node name="Label2" type="Label" parent="." unique_id=1264461741]
+layout_mode = 0
+offset_left = 422.0
+offset_top = 297.0
+offset_right = 791.0
+offset_bottom = 954.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_v38q5")
+theme_override_font_sizes/font_size = 20
+text = "It was a run off the mill evening at the local firework factory when a single dog and a new prototype automatic fetch machine appeared over the horizon, with a plan to end the brutal and dangerous production of the Objects within. With time more dogs joined the first and a the very much peaceful and not destructive Protest convinced the CEO of firework co.™ to seize production in that branch. Without the necessary supplies to take part in the standard new year Traditions the local population was forced to throw candles in the air and jump on blown up juice boxes to regain the thrill that was lost to them. While many miss the old thrill that came with the year change, many citizens, especially pet owners, seem to be happy about a few less detonations in they’re back yards.
+But with next year starting soon many are wondering what will be the next course of action for this pack of dynamite detractors?
+We got the following statement by one of the groups members: 
+“Woof, Woof woof. Bark bark. Woof”
+It has gain a lot of criticisms from other dogs in the area as it supposedly: 
+“Didn’t communicate the core message of the movement very well.” 
+
+"
+autowrap_mode = 2
+
+[node name="Label3" type="Label" parent="." unique_id=1239747550]
+layout_mode = 0
+offset_left = 791.0
+offset_top = 804.0
+offset_right = 1491.0
+offset_bottom = 1235.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("3_v38q5")
+theme_override_font_sizes/font_size = 20
+text = "Specialists have been questioning if losing this major income source will be worth it and if the Dogs have any economic alternative prepared if the end goal is a complete stop of firework production. The last meeting to discuss these and other complications has come to no certain conclusion, because the Specialists were busy petting the dogs all night.
+Firework co.™ has yet to make an official statement to the Situation. Yet internal Documents have leaked that may indicate that they want to make sure no further dogs are able to enter the factory. With the following quote being unearthed not to long ago:
+“Mice are scared of cats, Cats are scared of Dogs, but what the heck are Dogs scared of?!”
+"
+autowrap_mode = 2
+
+[node name="Button" type="Button" parent="." unique_id=1174898991]
+layout_mode = 0
+offset_left = 460.0
+offset_top = 915.0
+offset_right = 737.0
+offset_bottom = 991.0
+theme = ExtResource("4_1awof")
+theme_override_font_sizes/font_size = 26
+text = "Back to Menu"
+
+[node name="NewsAnimationPlayer" type="AnimationPlayer" parent="." unique_id=809186416]
+libraries/ = SubResource("AnimationLibrary_v38q5")
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

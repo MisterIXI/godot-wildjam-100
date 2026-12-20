@@ -45,6 +45,9 @@ signal building_damaged
 @onready var building_ending: StaticBody2D = $BuildingEnding
 @onready var animation_player: AnimationPlayer = $BuildingEnding/AnimationPlayer
 @onready var hp_label: Label = $GameHUD/ProgressBar/HPLabel
+@onready var game_hud: CanvasLayer = $GameHUD
+@onready var newspaper: Control = $GameHUD/Newspaper
+@onready var news_animation_player: AnimationPlayer = $GameHUD/Newspaper/NewsAnimationPlayer
 
 func _ready() -> void:
 	building_damaged.connect(_on_building_damaged)
@@ -52,8 +55,11 @@ func _ready() -> void:
 func _on_building_damaged() -> void:
 	if building_hp <= 0:
 		hp_label.visible = false
-		building.visible = false
+		building.queue_free()
 		building_ending.visible = true
+		newspaper.visible = true
+		
+		news_animation_player.play("News intro")
 		animation_player.play("EndingExplosion")
 
 func spawn_ball() -> void:

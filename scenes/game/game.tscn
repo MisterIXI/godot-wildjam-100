@@ -16,6 +16,7 @@
 [ext_resource type="Texture2D" uid="uid://tj3050cr2evu" path="res://assets/hundehaus.png" id="10_5jirj"]
 [ext_resource type="Texture2D" uid="uid://b6ewofiovas1l" path="res://assets/essen.png" id="13_vaxfo"]
 [ext_resource type="Texture2D" uid="uid://rlt35txcawtl" path="res://assets/z_white.png" id="15_otnwt"]
+[ext_resource type="PackedScene" uid="uid://d1wn54h80lko" path="res://scenes/game_hud/newspaper.tscn" id="17_5v6r0"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_5a6bx"]
 bounce = 0.13
@@ -233,6 +234,9 @@ size_flags_horizontal = 17
 theme = ExtResource("7_bdhmt")
 theme_override_font_sizes/font_size = 27
 text = "Dog backpack (??? $)"
+
+[node name="Newspaper" parent="GameHUD" unique_id=1978277612 instance=ExtResource("17_5v6r0")]
+visible = false
 
 [node name="ProgressBar" type="ProgressBar" parent="GameHUD" unique_id=194253526]
 offset_left = 1432.0
