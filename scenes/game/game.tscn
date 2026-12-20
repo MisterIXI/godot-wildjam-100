@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://bmfclddi0trig" path="res://assets/steak.png" id="9_kp23o"]
 [ext_resource type="Texture2D" uid="uid://tj3050cr2evu" path="res://assets/hundehaus.png" id="10_5jirj"]
 [ext_resource type="Texture2D" uid="uid://b6ewofiovas1l" path="res://assets/essen.png" id="13_vaxfo"]
+[ext_resource type="Texture2D" uid="uid://rlt35txcawtl" path="res://assets/z_white.png" id="15_otnwt"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_5a6bx"]
 bounce = 0.13
@@ -35,19 +36,8 @@ normal = Vector2(0, 1)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_kelw5"]
 size = Vector2(907.5, 31.697)
 
-[sub_resource type="Gradient" id="Gradient_uyinl"]
-offsets = PackedFloat32Array(0.45842314, 0.5657103)
-colors = PackedColorArray(1, 1, 1, 1, 0, 0, 0, 0)
-
-[sub_resource type="GradientTexture2D" id="GradientTexture2D_3xj4h"]
-gradient = SubResource("Gradient_uyinl")
-width = 16
-height = 16
-fill = 1
-fill_from = Vector2(0.5, 0.5)
-
 [sub_resource type="Curve" id="Curve_ftsea"]
-_data = [Vector2(0, 1), 0.0, 0.0, 0, 0, Vector2(1, 0), -2.9599535, 0.0, 0, 0]
+_data = [Vector2(0, 0.20716298), 0.0, 0.0, 0, 0, Vector2(1, 0), -0.6559105, 0.0, 0, 0]
 point_count = 2
 
 [sub_resource type="CurveTexture" id="CurveTexture_pg2xm"]
@@ -57,8 +47,6 @@ curve = SubResource("Curve_ftsea")
 particle_flag_disable_z = true
 emission_shape = 1
 emission_sphere_radius = 16.35
-angle_min = 33.400013
-angle_max = 401.00003
 direction = Vector3(1, -1, 0)
 spread = 40.0
 initial_velocity_min = 24.67
@@ -247,13 +235,13 @@ offset = Vector2(0, -43.517)
 
 [node name="Steak" type="Sprite2D" parent="." unique_id=405071231]
 visible = false
-position = Vector2(408.99997, 877)
-scale = Vector2(0.252, 0.252)
+position = Vector2(424.03668, 883.396)
+scale = Vector2(0.3134998, 0.31349978)
 texture = ExtResource("9_kp23o")
 
 [node name="Essen" type="Sprite2D" parent="." unique_id=4237029]
-position = Vector2(409, 889)
-scale = Vector2(0.16796911, 0.16796911)
+position = Vector2(436.83688, 892.25)
+scale = Vector2(0.18164082, 0.18164082)
 texture = ExtResource("13_vaxfo")
 
 [node name="DogSpawnPoint" type="Marker2D" parent="." unique_id=1056114220]
@@ -268,8 +256,8 @@ position = Vector2(381, 1048)
 [node name="DogSleepParticles" type="GPUParticles2D" parent="." unique_id=713571464]
 position = Vector2(180, 867)
 emitting = false
-amount = 6
-texture = SubResource("GradientTexture2D_3xj4h")
+amount = 5
+texture = ExtResource("15_otnwt")
 explosiveness = 0.25
 process_material = SubResource("ParticleProcessMaterial_otnwt")
 
