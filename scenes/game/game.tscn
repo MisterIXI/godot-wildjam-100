@@ -16,8 +16,8 @@
 [ext_resource type="AudioStream" uid="uid://5vch4ge60033" path="res://assets/sfx/cash_register_kaching_sound_effect.wav" id="11_4vuph"]
 [ext_resource type="Texture2D" uid="uid://b6ewofiovas1l" path="res://assets/essen.png" id="13_vaxfo"]
 [ext_resource type="Texture2D" uid="uid://rlt35txcawtl" path="res://assets/z_white.png" id="15_otnwt"]
-[ext_resource type="AudioStream" uid="uid://dhj8rlhqodrql" path="res://assets/sfx/ball_hit04.wav" id="16_3jaai"]
 [ext_resource type="AudioStream" uid="uid://dx4is0ug26avd" path="res://assets/sfx/Sleep01.wav" id="17_1iff4"]
+[ext_resource type="AudioStream" uid="uid://drrtwd4o563nk" path="res://assets/sfx/button_tap_2.wav" id="17_wdnak"]
 [ext_resource type="AudioStream" uid="uid://rtmjhjb6bclt" path="res://assets/sfx/Sleep02.wav" id="18_4vuph"]
 [ext_resource type="AudioStream" uid="uid://dnvg1l6in04j3" path="res://assets/sfx/Sleep03.wav" id="19_wdnak"]
 [ext_resource type="AudioStream" uid="uid://bl5ycbkklcvyt" path="res://assets/sfx/Sleep04.wav" id="20_h48ew"]
@@ -25,6 +25,7 @@
 [ext_resource type="AudioStream" uid="uid://bga0s2w0mht1l" path="res://assets/sfx/food01.wav" id="22_l2dhg"]
 [ext_resource type="AudioStream" uid="uid://mh125w4qojec" path="res://assets/sfx/food04.wav" id="23_firvq"]
 [ext_resource type="AudioStream" uid="uid://iosx3hhmnrks" path="res://assets/sfx/fump.wav" id="24_1iff4"]
+[ext_resource type="PackedScene" uid="uid://48visig5eotb" path="res://scenes/game/settings.tscn" id="24_wdnak"]
 
 [sub_resource type="PhysicsMaterial" id="PhysicsMaterial_5a6bx"]
 bounce = 0.13
@@ -75,10 +76,10 @@ gravity = Vector3(0, -98, 0)
 scale_curve = SubResource("CurveTexture_pg2xm")
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_4l27y"]
-random_pitch = 1.2598482
-random_volume_offset_db = 6.16
+random_pitch = 1.3322978
+random_volume_offset_db = 4.56
 streams_count = 1
-stream_0/stream = ExtResource("16_3jaai")
+stream_0/stream = ExtResource("17_wdnak")
 
 [sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_hhfhj"]
 random_pitch = 1.2852806
@@ -219,6 +220,7 @@ text = "                    "
 layout_mode = 0
 offset_right = 220.0
 offset_bottom = 90.0
+theme = ExtResource("7_bdhmt")
 theme_override_font_sizes/font_size = 30
 text = "???$"
 horizontal_alignment = 1
@@ -283,6 +285,20 @@ theme = ExtResource("7_bdhmt")
 theme_override_sounds/pressed_sound = SubResource("AudioStreamRandomizer_g28q7")
 theme_override_font_sizes/font_size = 27
 text = "Dog backpack (??? $)"
+
+[node name="SettingsBox" type="FoldableContainer" parent="GameHUD/MarginContainer/VBoxContainer" unique_id=1754280707]
+layout_mode = 2
+size_flags_horizontal = 0
+theme = ExtResource("7_bdhmt")
+theme_override_font_sizes/font_size = 35
+folded = true
+title = "Settings"
+title_alignment = 1
+
+[node name="Settings" parent="GameHUD/MarginContainer/VBoxContainer/SettingsBox" unique_id=1274320928 instance=ExtResource("24_wdnak")]
+visible = false
+layout_mode = 2
+size_flags_horizontal = 0
 
 [node name="ProgressBar" type="ProgressBar" parent="GameHUD" unique_id=194253526]
 offset_left = 1432.0
@@ -359,6 +375,12 @@ process_material = SubResource("ParticleProcessMaterial_otnwt")
 stream = SubResource("AudioStreamRandomizer_4l27y")
 volume_db = -6.174
 max_polyphony = 10
+bus = &"SFX"
+
+[node name="BallPickupPlayer" type="AudioStreamPlayer" parent="." unique_id=46735357]
+stream = SubResource("AudioStreamRandomizer_4l27y")
+volume_db = -8.914
+max_polyphony = 15
 bus = &"SFX"
 
 [node name="SnorePlayer" type="AudioStreamPlayer" parent="." unique_id=1354420748]

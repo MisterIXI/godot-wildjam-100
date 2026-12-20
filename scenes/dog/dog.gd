@@ -23,6 +23,7 @@ var walking_paused: bool = false
 var food_available: bool = false
 @onready var munch_player: AudioStreamPlayer = $"../MunchPlayer"
 @onready var bark_player: AudioStreamPlayer = $"BarkPlayer"
+@onready var ball_pickup_player: AudioStreamPlayer = $"../BallPickupPlayer"
 
 func _ready() -> void:
 	for sprite in dog_sprites:
@@ -141,6 +142,7 @@ func _on_body_entered(body: Node2D) -> void:
 		if has_balls < (3 if has_backpack else 1):
 			body.queue_free()
 			play_pickup_anim()
+			ball_pickup_player.play()
 			has_balls += 1
 			if has_balls >= (3 if has_backpack else 1):
 				anim_playing.finished.connect(stop_seeking)
@@ -152,6 +154,7 @@ func _on_area_entered(area: Area2D) -> void:
 		has_balls = 0
 		finished_fetching.emit()
 		trips_left -= 1
+		ball_pickup_player.play()
 		var tween = play_pickup_anim()
 		if trips_left <= 0:
 			tween.finished.connect(go_sleep)

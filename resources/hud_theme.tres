@@ -22,6 +22,39 @@ random_volume_offset_db = 2.7
 streams_count = 1
 stream_0/stream = ExtResource("3_c7far")
 
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_c7far"]
+random_pitch = 1.2468172
+random_volume_offset_db = 2.7
+streams_count = 1
+stream_0/stream = ExtResource("3_c7far")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_f5bl8"]
+random_pitch = 1.2468172
+random_volume_offset_db = 2.7
+streams_count = 1
+stream_0/stream = ExtResource("3_c7far")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_a27df"]
+random_pitch = 1.0689912
+random_volume_offset_db = 1.03
+streams_count = 2
+stream_0/stream = ExtResource("1_6yak4")
+stream_1/stream = ExtResource("2_gpds0")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_dq38a"]
+random_pitch = 1.0689912
+random_volume_offset_db = 1.03
+streams_count = 2
+stream_0/stream = ExtResource("1_6yak4")
+stream_1/stream = ExtResource("2_gpds0")
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_pfrcd"]
+random_pitch = 1.0689912
+random_volume_offset_db = 1.03
+streams_count = 2
+stream_0/stream = ExtResource("1_6yak4")
+stream_1/stream = ExtResource("2_gpds0")
+
 [resource]
 Button/fonts/font = ExtResource("1_c7far")
 Button/sounds/hover_sound = SubResource("AudioStreamRandomizer_l1bwl")
@@ -30,3 +63,15 @@ Button/styles/disabled = ExtResource("4_gpds0")
 Button/styles/hover = ExtResource("4_f5bl8")
 Button/styles/normal = ExtResource("5_pfrcd")
 Button/styles/pressed = ExtResource("6_a27df")
+FoldableContainer/fonts/font = ExtResource("1_c7far")
+FoldableContainer/sounds/expanded_sound = SubResource("AudioStreamRandomizer_c7far")
+FoldableContainer/sounds/folded_sound = SubResource("AudioStreamRandomizer_f5bl8")
+FoldableContainer/styles/panel = ExtResource("5_pfrcd")
+FoldableContainer/styles/title_collapsed_hover_panel = ExtResource("4_f5bl8")
+FoldableContainer/styles/title_collapsed_panel = ExtResource("5_pfrcd")
+FoldableContainer/styles/title_hover_panel = ExtResource("4_f5bl8")
+FoldableContainer/styles/title_panel = ExtResource("5_pfrcd")
+HSlider/sounds/drag_ended_sound = SubResource("AudioStreamRandomizer_a27df")
+HSlider/sounds/drag_started_sound = SubResource("AudioStreamRandomizer_dq38a")
+HSlider/sounds/value_changed_sound = SubResource("AudioStreamRandomizer_pfrcd")
+Label/fonts/font = ExtResource("1_c7far")
