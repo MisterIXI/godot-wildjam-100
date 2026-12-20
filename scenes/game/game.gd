@@ -27,13 +27,13 @@ var backpack_bought: bool = false
 
 const DOG_PRICES: Array[int] = [0, 20, 29, 42, 60, 88, 128, 185, 269, 390]
 const BALL_PRICES: Array[int] = [0, 0, 0, 12, 13, 15, 16, 18, 21, 23, 26, 29, 33, 37, 41, 46, 52, 58, 65, 73, 82, 92, 103, 115, 129, 145, 162, 182, 204, 228, 255, 286, 320]
-const BALL_DAMAGE_PRICES: Array[int] = [80, 136, 231, 393, 668, 1120, 1465, 1712]
+const BALL_DAMAGE_PRICES: Array[int] = [50, 80, 101, 115,186, 213, 278, 350, 398, 435, 512, 623, 741, 871, 1014, 1014, 1132, 1345, 1465, 1712, 1931, 2031, 2158, 2310]
 const DOG_VILLA_PRICE: int = 240
 const DOG_FOOD_PRICE: int = 400
 const CANNON_UPGRADE_PRICE: int = 1000
 const BACKPACK_PRICE: int = 1400
 
-const BUILDING_START_HP: int = 2
+const BUILDING_START_HP: int = 20000
 var building_hp: int = BUILDING_START_HP:
 	set(x):
 		building_hp = x

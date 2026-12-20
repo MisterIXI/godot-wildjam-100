@@ -13,6 +13,7 @@
 [ext_resource type="Theme" uid="uid://ccjtcmy78ajnw" path="res://resources/hud_theme.tres" id="8_1f7y1"]
 [ext_resource type="AudioStream" uid="uid://mh125w4qojec" path="res://assets/sfx/food04.wav" id="8_4oldi"]
 [ext_resource type="AudioStream" uid="uid://drrtwd4o563nk" path="res://assets/sfx/button_tap_2.wav" id="9_4oldi"]
+[ext_resource type="AudioStream" uid="uid://1ysopic8aojx" path="res://assets/sfx/cheerful_annoyance.ogg" id="14_73xsm"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_16onh"]
 size = Vector2(1920, 40)
@@ -185,7 +186,7 @@ layout_mode = 2
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 60
-text = "Credits01"
+text = "MisterIXI"
 
 [node name="TextureRect" type="TextureRect" parent="Credits Box/HBoxContainer/VBoxContainer/Credits1" unique_id=1737245314]
 layout_mode = 2
@@ -204,7 +205,7 @@ expand_mode = 2
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 60
-text = "Credits01"
+text = "Emjam"
 
 [node name="Credits3" type="HBoxContainer" parent="Credits Box/HBoxContainer/VBoxContainer" unique_id=1505104930]
 layout_mode = 2
@@ -213,7 +214,7 @@ layout_mode = 2
 layout_mode = 2
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_font_sizes/font_size = 60
-text = "Credits01"
+text = "Netty37"
 
 [node name="TextureRect" type="TextureRect" parent="Credits Box/HBoxContainer/VBoxContainer/Credits3" unique_id=1323025312]
 layout_mode = 2
@@ -221,6 +222,7 @@ texture = ExtResource("3_e66b0")
 expand_mode = 2
 
 [node name="Credits4" type="HBoxContainer" parent="Credits Box/HBoxContainer/VBoxContainer" unique_id=2126776532]
+visible = false
 layout_mode = 2
 
 [node name="TextureRect" type="TextureRect" parent="Credits Box/HBoxContainer/VBoxContainer/Credits4" unique_id=916227959]
@@ -240,6 +242,11 @@ theme_override_font_sizes/font_size = 43
 text = "back"
 
 [node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1644610064]
+
+[node name="Music" type="AudioStreamPlayer" parent="." unique_id=2134172874]
+stream = ExtResource("14_73xsm")
+autoplay = true
+bus = &"Music"
 
 [connection signal="pressed" from="MainBox/ButtonBox/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="MainBox/ButtonBox/CreditsButton" to="." method="_on_credits_button_pressed"]

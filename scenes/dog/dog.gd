@@ -47,10 +47,7 @@ func face_left() -> void:
 
 func add_backpack() -> void:
 	if not my_sprite.name.ends_with("Backpack"):
-		my_sprite.hide()
-		my_sprite = get_node(my_sprite.name + "Backpack")
-		my_sprite.show()
-		has_backpack = true
+		change_to_sprite(my_sprite.name + "Backpack")
 
 
 func is_animation_playing() -> bool:
