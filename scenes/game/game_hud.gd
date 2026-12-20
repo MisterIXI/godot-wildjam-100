@@ -10,6 +10,8 @@ var hp_difference
 @export var better_doghouse_button: Button
 @export var better_dogfood_button: Button
 
+@export var dog_controller: DogController
+@export var game: Game
 
 func _ready() -> void:
 	#Building hp bar setup
@@ -66,4 +68,16 @@ func _on_ball_damage_button_pressed() -> void:
 	GameManager.ball_damage_price *= GameManager.ball_damage_price_modififier
 	GameManager.ball_damage_price = int(GameManager.ball_damage_price)
 	ball_damage_button.text = "+1 Ball damage " + str(GameManager.ball_damage_price) + " $"
+	
+
+
+func _on_dog_button_pressed() -> void:
+	GameManager.current_money -= GameManager.dog_price
+	dog_controller.spawn_dog()
+	dog_button.text = "+1 Dog " + str(GameManager.start_dog_price) + " $"
+
+
+
+func _on_ball_button_pressed() -> void:
+	GameManager.current_money -= GameManager.ball_price
 	
