@@ -139,7 +139,7 @@ theme_override_icons/unchecked = ExtResource("2_7hbhs")
 [node name="PockPlayer" type="AudioStreamPlayer" parent="." unique_id=31674330]
 stream = SubResource("AudioStreamRandomizer_ll5u5")
 volume_db = -8.914
-max_polyphony = 15
+max_polyphony = 25
 bus = &"SFX"
 
 [connection signal="toggled" from="FullscreenBox/CheckButton" to="." method="_on_check_button_toggled"]
