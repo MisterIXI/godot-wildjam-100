@@ -235,6 +235,10 @@ autoplay = &"dog_walk"
 stream = SubResource("AudioStreamRandomizer_4vuph")
 max_polyphony = 5
 
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=2080962613]
+position = Vector2(0, -39.423)
+rect = Rect2(-87, -60, 170, 100)
+
 [connection signal="area_entered" from="." to="." method="_on_area_entered"]
 [connection signal="body_entered" from="." to="." method="_on_body_entered"]
 [connection signal="input_event" from="." to="." method="_on_input_event"]

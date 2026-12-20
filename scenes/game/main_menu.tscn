@@ -4,6 +4,17 @@
 [ext_resource type="Texture2D" uid="uid://bgt3rojkmjrdg" path="res://assets/background_menu.png" id="2_3r4tm"]
 [ext_resource type="PackedScene" uid="uid://48visig5eotb" path="res://scenes/game/settings.tscn" id="2_ngy02"]
 [ext_resource type="Texture2D" uid="uid://b85xheagsv5sq" path="res://assets/ui/picture_placeholder.png" id="3_e66b0"]
+[ext_resource type="Script" uid="uid://g2nvxwltp5me" path="res://scenes/game/back_ground.gd" id="3_fpthd"]
+[ext_resource type="PackedScene" uid="uid://yyh61rlwb3ke" path="res://scenes/dog/dog.tscn" id="4_16onh"]
+[ext_resource type="FontFile" uid="uid://cqy6oeq872q75" path="res://assets/fonts/darling_coffee/daling_coffee.ttf" id="4_bto60"]
+[ext_resource type="PackedScene" uid="uid://dxfcd3etk7a5s" path="res://scenes/ball/ball.tscn" id="5_6hh85"]
+[ext_resource type="Script" uid="uid://osxl70eleuns" path="res://scenes/game/game.gd" id="6_6hh85"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_16onh"]
+size = Vector2(1920, 40)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6hh85"]
+size = Vector2(1920, 31.697)
 
 [node name="MainMenu" type="Control" unique_id=360593377]
 layout_mode = 3
@@ -12,14 +23,47 @@ anchor_right = 1.0
 anchor_bottom = 1.0
 grow_horizontal = 2
 grow_vertical = 2
+mouse_filter = 1
 script = ExtResource("1_sbiqi")
 game = "uid://bgt1bcqw1a6jh"
 
-[node name="TextureRect" type="TextureRect" parent="." unique_id=1650765784]
+[node name="BackGround" type="TextureRect" parent="." unique_id=1650765784]
 layout_mode = 0
 offset_right = 1920.0
 offset_bottom = 1080.0
 texture = ExtResource("2_3r4tm")
+script = ExtResource("3_fpthd")
+dog_scene = ExtResource("4_16onh")
+ball_scene = ExtResource("5_6hh85")
+
+[node name="Node2D" type="Node2D" parent="BackGround" unique_id=679540770]
+script = ExtResource("6_6hh85")
+metadata/_custom_type_script = "uid://osxl70eleuns"
+
+[node name="StaticBody2D" type="StaticBody2D" parent="BackGround/Node2D" unique_id=235900904]
+position = Vector2(960, 986)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BackGround/Node2D/StaticBody2D" unique_id=1616073597]
+shape = SubResource("RectangleShape2D_16onh")
+
+[node name="BallGrass" type="Area2D" parent="BackGround/Node2D" unique_id=1492648322]
+position = Vector2(960, 944)
+collision_layer = 2
+collision_mask = 2
+linear_damp_space_override = 1
+linear_damp = 5.0
+metadata/_edit_group_ = true
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="BackGround/Node2D/BallGrass" unique_id=1963475517]
+scale = Vector2(1.0000001, 1.0000001)
+shape = SubResource("RectangleShape2D_6hh85")
+debug_color = Color(0.7473213, 0.4561597, 0.20374924, 0.41960785)
+
+[node name="LeftSpawn" type="Marker2D" parent="BackGround/Node2D" unique_id=500178551]
+position = Vector2(-139, 956)
+
+[node name="RightSpawn" type="Marker2D" parent="BackGround/Node2D" unique_id=271395805]
+position = Vector2(2059, 956)
 
 [node name="MainBox" type="VBoxContainer" parent="." unique_id=361444602]
 layout_mode = 1
@@ -40,6 +84,8 @@ layout_mode = 2
 
 [node name="Titel" type="Label" parent="MainBox/TitelBox" unique_id=1524480183]
 layout_mode = 2
+theme_override_constants/outline_size = 20
+theme_override_fonts/font = ExtResource("4_bto60")
 theme_override_font_sizes/font_size = 150
 text = "Farfetched"
 
@@ -159,6 +205,8 @@ text = "Credits01"
 layout_mode = 2
 theme_override_font_sizes/font_size = 43
 text = "back"
+
+[node name="VisibleOnScreenNotifier2D" type="VisibleOnScreenNotifier2D" parent="." unique_id=1644610064]
 
 [connection signal="pressed" from="MainBox/ButtonBox/PlayButton" to="." method="_on_play_button_pressed"]
 [connection signal="pressed" from="MainBox/ButtonBox/CreditsButton" to="." method="_on_credits_button_pressed"]
