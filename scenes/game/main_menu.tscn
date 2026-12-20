@@ -9,6 +9,7 @@
 [ext_resource type="FontFile" uid="uid://cqy6oeq872q75" path="res://assets/fonts/darling_coffee/daling_coffee.ttf" id="4_bto60"]
 [ext_resource type="PackedScene" uid="uid://dxfcd3etk7a5s" path="res://scenes/ball/ball.tscn" id="5_6hh85"]
 [ext_resource type="Script" uid="uid://osxl70eleuns" path="res://scenes/game/game.gd" id="6_6hh85"]
+[ext_resource type="Theme" uid="uid://ccjtcmy78ajnw" path="res://resources/hud_theme.tres" id="8_1f7y1"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_16onh"]
 size = Vector2(1920, 40)
@@ -94,6 +95,7 @@ layout_mode = 2
 
 [node name="PlayButton" type="Button" parent="MainBox/ButtonBox" unique_id=942103591]
 layout_mode = 2
+theme = ExtResource("8_1f7y1")
 theme_override_font_sizes/font_size = 35
 text = "Play"
 
@@ -110,11 +112,13 @@ layout_mode = 2
 
 [node name="CreditsButton" type="Button" parent="MainBox/ButtonBox" unique_id=1083704791]
 layout_mode = 2
+theme = ExtResource("8_1f7y1")
 theme_override_font_sizes/font_size = 35
-text = "credits"
+text = "Credits"
 
 [node name="QuitButton" type="Button" parent="MainBox/ButtonBox" unique_id=108126969]
 layout_mode = 2
+theme = ExtResource("8_1f7y1")
 theme_override_font_sizes/font_size = 35
 text = "Quit"
 

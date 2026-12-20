@@ -1,6 +1,7 @@
 [gd_resource type="Theme" format=3 uid="uid://ccjtcmy78ajnw"]
 
 [ext_resource type="AudioStream" uid="uid://dgu1qss60ux84" path="res://assets/sfx/button_tap_1.wav" id="1_6yak4"]
+[ext_resource type="FontFile" uid="uid://cqy6oeq872q75" path="res://assets/fonts/darling_coffee/daling_coffee.ttf" id="1_c7far"]
 [ext_resource type="AudioStream" uid="uid://drrtwd4o563nk" path="res://assets/sfx/button_tap_2.wav" id="2_gpds0"]
 [ext_resource type="AudioStream" uid="uid://b0raaoce7t5y2" path="res://assets/sfx/button_click.wav" id="3_c7far"]
 [ext_resource type="StyleBox" uid="uid://dqdny2sbusk4i" path="res://resources/button_box_highlighted.tres" id="4_f5bl8"]
@@ -22,6 +23,7 @@ streams_count = 1
 stream_0/stream = ExtResource("3_c7far")
 
 [resource]
+Button/fonts/font = ExtResource("1_c7far")
 Button/sounds/hover_sound = SubResource("AudioStreamRandomizer_l1bwl")
 Button/sounds/pressed_sound = SubResource("AudioStreamRandomizer_ya4dp")
 Button/styles/disabled = ExtResource("4_gpds0")

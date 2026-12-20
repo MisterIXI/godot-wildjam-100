@@ -1,9 +1,9 @@
 [gd_scene format=3 uid="uid://bgt1bcqw1a6jh"]
 
-[ext_resource type="Texture2D" uid="uid://br1jk65l85jn6" path="res://assets/background.png" id="1_0sr1o"]
 [ext_resource type="Script" uid="uid://osxl70eleuns" path="res://scenes/game/game.gd" id="1_kp23o"]
 [ext_resource type="PackedScene" uid="uid://cu7qfdo5hugxk" path="res://scenes/launcher/launcher.tscn" id="2_7h61r"]
 [ext_resource type="PackedScene" uid="uid://cmcks2gsjfy63" path="res://scenes/building/building.tscn" id="3_0sr1o"]
+[ext_resource type="Texture2D" uid="uid://bkxt8fqa87wyv" path="res://assets/background_day.png" id="3_4vuph"]
 [ext_resource type="PackedScene" uid="uid://dxfcd3etk7a5s" path="res://scenes/ball/ball.tscn" id="4_kelw5"]
 [ext_resource type="Script" uid="uid://b45efbpd5j00a" path="res://scenes/game/dog_controller.gd" id="5_lfrn8"]
 [ext_resource type="PackedScene" uid="uid://yyh61rlwb3ke" path="res://scenes/dog/dog.tscn" id="6_5i0tg"]
@@ -118,7 +118,7 @@ dog_controller = NodePath("DogController")
 
 [node name="Background" type="Sprite2D" parent="." unique_id=773393017]
 position = Vector2(960, 540)
-texture = ExtResource("1_0sr1o")
+texture = ExtResource("3_4vuph")
 metadata/_edit_lock_ = true
 
 [node name="Launcher" parent="." unique_id=233983694 instance=ExtResource("2_7h61r")]
