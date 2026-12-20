@@ -14,7 +14,7 @@ config/name="Farfetched"
 config/version="0.1.0"
 run/main_scene="uid://bgt1bcqw1a6jh"
 config/features=PackedStringArray("4.8", "Forward Plus")
-config/icon="res://icon.svg"
+config/icon="uid://ccmf0sl4u2ae2"
 
 [audio]
 
