@@ -31,6 +31,8 @@ func _ready() -> void:
 
 
 func _physics_process(delta: float) -> void:
+	if game.game_over:
+		return
 	var movement = Vector2.RIGHT * speed * delta * (1.5 if game.food_bought else 1.)
 	if not is_seeking:
 		movement *= -1
@@ -92,6 +94,8 @@ func stop_seeking():
 func go_sleep() -> Tween:
 	if anim_playing:
 		anim_playing.kill()
+	if game.game_over:
+		return
 	walking_paused = true
 	set_deferred("collision_mask", 10)
 	anim_playing = create_tween()
@@ -110,6 +114,8 @@ func go_sleep() -> Tween:
 func go_eat() -> Tween:
 	if anim_playing:
 		anim_playing.kill()
+	if game.game_over:
+		return
 	face_right()
 	show()
 	start_seeking()

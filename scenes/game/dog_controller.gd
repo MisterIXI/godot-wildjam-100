@@ -24,6 +24,8 @@ func _ready() -> void:
 	snore_player.finished.connect(_on_snore_finished)
 
 func _on_dog_sleeping() -> void:
+	if game.game_over:
+		return
 	sleeping_dogs += 1
 	if sleeping_dogs == 1:
 		sleep_particles.emitting = true
@@ -31,6 +33,8 @@ func _on_dog_sleeping() -> void:
 			snore_player.play()
 
 func _on_snore_finished() -> void:
+	if game.game_over:
+		return
 	if sleeping_dogs >= 1:
 		if not snore_player.playing:
 			snore_player.play()
@@ -75,3 +79,8 @@ func buy_villa() -> void:
 func buy_food() -> void:
 	dog_food.hide()
 	dog_steak.show()
+
+func stop_dogs() -> void:
+	for dog in dogs:
+		dog.walking_paused = true
+

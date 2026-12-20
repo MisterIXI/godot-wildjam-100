@@ -40,6 +40,7 @@ var building_hp: int = BUILDING_START_HP:
 		building_damaged.emit()
 
 signal building_damaged
+var game_over: bool = false
 
 @onready var building: Building = $Building
 @onready var building_ending: StaticBody2D = $BuildingEnding
@@ -61,6 +62,9 @@ func _on_building_damaged() -> void:
 		
 		news_animation_player.play("News intro")
 		animation_player.play("EndingExplosion")
+		game_over = true
+		dog_controller.stop_dogs()
+
 
 func spawn_ball() -> void:
 	var ball: Ball = ball_scene.instantiate()
